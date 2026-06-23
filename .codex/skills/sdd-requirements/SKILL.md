@@ -3,13 +3,13 @@ name: sdd-requirements
 description: Use this skill whenever generating, validating, or editing a requirements.md file for Spec-Driven Development. Defines the canonical structure (Kiro-strict format), EARS notation rules in English, mandatory validation checklist, and good/bad examples. Trigger whenever the task involves transforming raw input (interviews, transcripts, legacy code analysis) into a formal requirements.md, or when reviewing an existing requirements.md for compliance.
 ---
 
-# SDD Requirements — Constitución
+# stark-codex Requirements — Constitución
 
 Este skill es la fuente de verdad para producir `requirements.md` en este repo. Los perfiles de agente `analista-entrevistas`, `arqueologo-codigo` y `curador-modernizacion-legacy` consultan este archivo segun su fase. Cualquier `requirements.md` producido debe cumplir TODAS las reglas de aqui.
 
 ## 1. Propósito del requirements.md
 
-Es el contrato formal entre el levantamiento y el resto del pipeline SDD (`design.md` → `tasks.md` → código). Su lector primario es un LLM que generará el `design.md` downstream. Su lector secundario es el humano que valida.
+Es el contrato formal entre el levantamiento y el resto del pipeline stark-codex (`design.md` → `tasks.md` → código). Su lector primario es un LLM que generará el `design.md` downstream. Su lector secundario es el humano que valida.
 
 Regla de oro: **si otro desarrollador (humano o agente) que no estuvo en el levantamiento no puede entender qué construir leyendo solo este archivo, NO está listo**.
 

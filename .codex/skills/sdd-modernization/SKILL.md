@@ -5,7 +5,7 @@ metadata:
   short-description: Curar decisiones de modernizacion legacy
 ---
 
-# SDD Modernization — Constitucion
+# stark-codex Modernization — Constitucion
 
 Este skill gobierna la fase entre `arqueologo-codigo` y `disenador-arquitecto` cuando se va a construir un sistema nuevo tomando un legacy como referencia.
 
@@ -71,4 +71,3 @@ Evitar dos errores:
 - [ ] `docs/requirements.md` final ya no describe bugs que se decidio corregir.
 - [ ] Lo eliminado esta en `Removed Legacy Behaviors` u `Out of Scope`.
 - [ ] Lo agregado tiene Requirement y Acceptance Criteria EARS.
-

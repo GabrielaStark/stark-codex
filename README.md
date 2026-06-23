@@ -1,165 +1,169 @@
-# SDD-Codex
+# stark-codex
 
-Template para trabajar proyectos con Codex usando SDD: Spec-Driven Development.
+> Especificacion exhaustiva, implementacion minima. Especifica todo, construye lo minimo.
 
-`AGENTS.md` es parte esencial del template: ahi esta el protocolo que le dice a Codex como interpretar `.codex/agents/` y `.codex/skills/`.
+stark-codex es un framework para trabajar con Codex usando specs primero: requirements claros, prototipos cuando hay UI, design suficiente, tareas verificables, seguridad por defecto y cero sobre-ingenieria especulativa.
 
-La idea simple:
+## Que problema resuelve
 
-1. Primero escribes **que se necesita** (`requirements.md`).
-2. Luego decides **como se construye** (`design.md`).
-3. Luego partes el trabajo en pasos chicos (`tasks.md`).
-4. Luego Codex ejecuta **una tarea por sesion**.
+Codex puede escribir codigo muy rapido. El problema es que, sin estructura, tambien puede construir cosas que nadie pidio, romper comportamiento existente o generar una app dificil de revisar.
 
-Esto evita el "hazme la app completa" que produce codigo dificil de revisar.
+stark-codex le pone disciplina:
 
-## Para que sirve
+```text
+requirements -> prototipo opcional -> design -> tasks -> una unidad de trabajo por sesion
+```
 
-Este template sirve para tres escenarios:
+Las specs son la fuente de verdad. El codigo es consecuencia.
 
-| Escenario | Cuando usarlo | Pipeline |
+## Principios
+
+1. **Specs primero**: no hay codigo sin requirements aprobados.
+2. **Prototipos si hay UI**: se valida flujo visual antes de comprometer arquitectura.
+3. **Gates humanos**: Codex no inventa aprobaciones.
+4. **No sobre-ingenieria**: se prefiere eliminar, usar estandar, usar plataforma y reducir antes de abstraer.
+5. **Seguridad por diseño**: validacion, permisos, errores, secretos y datos sensibles no se sacrifican.
+6. **Trazabilidad**: design rastrea a requirements; tasks rastrean a design/requirements; codigo viene de una task.
+7. **Una unidad por sesion**: por defecto una tarea; excepcionalmente un lote pequeno aprobado, verificable y de bajo riesgo.
+
+## Quick Start
+
+Si eres nuevo, lee solo esto:
+
+1. Este `README.md`.
+2. [Quickstart](docs/documentacion/QUICKSTART.md).
+3. [Principios](docs/documentacion/PRINCIPIOS.md) cuando tengas duda de criterio.
+4. [Seguridad](docs/documentacion/SEGURIDAD.md) si el proyecto toca usuarios, datos, permisos o integraciones.
+
+stark-codex cubre tres casos de uso:
+
+| Situacion | Pipeline | Entrada principal |
 |---|---|---|
-| Sistema nuevo | No existe sistema previo | Greenfield |
-| Sistema nuevo basado en legacy | Existe sistema viejo y lo quieres rehacer/mejorar | Legacy-informed |
-| Mantenimiento legacy | Existe sistema en produccion y agregas un feature sin romperlo | Mantenimiento |
+| Sistema nuevo | Greenfield | `docs/inputs/` |
+| Sistema nuevo basado en legacy | Brownfield-rewrite | `docs/analysis/` + codigo legacy |
+| Sistema en produccion + feature nuevo | Mantenimiento | `docs/features/<feature>/intent.md` |
 
-Si el proyecto tiene pantallas, puedes agregar un **prototipo de validacion** antes del design.
-
-## Como usarlo desde cero
-
-### 1. Crear un proyecto desde este template
-
-Con GitHub CLI:
+### Instalar como repo nuevo
 
 ```bash
-gh repo create mi-proyecto --template GabrielaStark/SDD-Codex
+git clone https://github.com/GabrielaStark/stark-codex.git mi-proyecto
 cd mi-proyecto
-```
-
-O clonando:
-
-```bash
-git clone https://github.com/GabrielaStark/SDD-Codex.git mi-proyecto
-cd mi-proyecto
-```
-
-### 2. Abrir Codex en la carpeta
-
-```bash
+rm -rf .git
+git init
 codex
 ```
 
-### 3. Elegir tu escenario
+### Instalar en un repo existente
 
-#### A. Sistema nuevo
+Desde la raiz del repo de produccion:
 
-1. Pon entrevistas, notas, PDFs o screenshots en `docs/inputs/`.
-2. En Codex escribe:
-
-```text
-Usa el perfil analista-entrevistas para producir docs/requirements.md.
+```bash
+git clone --depth 1 https://github.com/GabrielaStark/stark-codex.git /tmp/stark-codex
+cp -r /tmp/stark-codex/AGENTS.md /tmp/stark-codex/.codex /tmp/stark-codex/templates .
+mkdir -p docs/documentacion docs/features docs/inputs docs/analysis
+cp /tmp/stark-codex/docs/documentacion/*.md docs/documentacion/
+cp /tmp/stark-codex/docs/features/README.md docs/features/
+rm -rf /tmp/stark-codex
 ```
 
-#### B. Sistema nuevo basado en legacy
-
-1. Pon notas de analisis en `docs/analysis/`.
-2. Asegurate de que el codigo legacy este disponible.
-3. En Codex escribe:
-
-```text
-Usa el perfil arqueologo-codigo para producir docs/requirements.md.
-```
-
-4. Luego decide que heredar y que corregir:
-
-```text
-Usa el perfil curador-modernizacion-legacy para producir docs/modernization.md y actualizar docs/requirements.md.
-```
-
-#### C. Mantenimiento de legacy
-
-1. Genera contexto del sistema una vez:
+Para mantenimiento, antes del primer feature genera el sustrato del repo:
 
 ```text
 Usa la skill onboarding para generar docs/CODEX.md y docs/BIG_PICTURE.md.
 Usa la skill reglas-negocio para generar docs/REGLAS_DE_NEGOCIO.md.
 ```
 
-2. Crea el intent del feature:
+## Cuando NO usarlo
 
-```bash
-mkdir -p docs/features/mi-feature
-cp templates/intent.md docs/features/mi-feature/intent.md
-```
+No uses stark-codex para scripts desechables, experimentos de una tarde o cambios triviales donde escribir specs tome mas que hacer el cambio. Este framework paga mejor cuando el costo de equivocarse importa: clientes reales, datos, UI validable, mantenimiento, legacy o trabajo que otro dev tendra que revisar.
 
-3. Llena `docs/features/mi-feature/intent.md`.
-4. En Codex escribe:
+## Como funciona en Codex
+
+La ruta normal es escribir comandos `/stark-*`. Codex los interpreta porque `AGENTS.md` le ordena leer `.codex/commands/stark-*.md`.
 
 ```text
-Usa el perfil analista-feature-mantenimiento para producir docs/features/mi-feature/requirements.md.
+/stark-init nuevo
+/stark-requirements
+/stark-prototype
+/stark-design
+/stark-tasks
+/stark-build
 ```
 
-## Prototipo de validacion
+Cada comando enruta a un perfil de `.codex/agents/`, y cada perfil carga sus reglas desde `.codex/skills/`.
 
-Si hay UI, despues de aprobar requirements puedes pedir un mockup clickable.
-
-Sistema nuevo:
+Comandos disponibles:
 
 ```text
-Usa el perfil prototipador-visual para producir docs/prototype/.
+/stark-init [nuevo|reingenieria|mantenimiento] [feature]
+/stark-requirements [feature]
+/stark-prototype [feature]
+/stark-design [feature]
+/stark-tasks [feature]
+/stark-build [tarea]
+/stark-review
+/stark-audit
 ```
 
-Feature de mantenimiento:
+El prototipo es una maqueta clickable no funcional. Sirve para validar flujo visual antes de design. No decide stack final y no se reutiliza como codigo de produccion.
+
+## Arquitectura del framework
 
 ```text
-Usa el perfil prototipador-visual para producir docs/features/mi-feature/prototype/.
+stark-codex/
+├── AGENTS.md
+├── .codex/
+│   ├── commands/
+│   ├── agents/
+│   └── skills/
+├── docs/
+│   ├── inputs/
+│   ├── analysis/
+│   ├── features/
+│   └── documentacion/
+└── templates/
 ```
 
-El prototipo NO es funcional y NO se reutiliza como codigo final. Sirve para que el cliente diga "si, ese flujo es correcto" antes de disenar arquitectura.
+## Incrementos visibles
 
-## Despues de requirements
-
-Sistema nuevo o legacy-informed:
+`tasks.md` debe favorecer rebanadas verificables:
 
 ```text
-Usa el perfil disenador-arquitecto para producir docs/design.md.
-Usa el perfil descompositor-tareas para producir docs/tasks.md.
+1. El usuario puede iniciar sesion con validacion real.
+2. El usuario puede crear un registro.
+3. El usuario puede ver el registro creado.
+4. El usuario puede editarlo con permisos correctos.
 ```
 
-Mantenimiento:
+Evita tareas por capas que no muestran software funcionando:
 
 ```text
-Usa el perfil disenador-delta-mantenimiento para producir docs/features/mi-feature/design.md.
-Usa el perfil descompositor-riesgo-mantenimiento para producir docs/features/mi-feature/tasks.md.
+1. Crear base de datos.
+2. Crear backend.
+3. Crear frontend.
 ```
 
-## Ejecutar codigo
-
-Cuando `tasks.md` este aprobado:
+## Gates obligatorios
 
 ```text
-Usa el perfil ejecutor-tarea-sdd para ejecutar la tarea 1.
+requirements -> prototipo opcional -> design -> tasks -> una unidad de trabajo por sesion
 ```
 
-Codex debe ejecutar una tarea, verificarla y marcarla completada. Luego sigues con la siguiente.
-Si la verificacion no pasa, la tarea se queda pendiente.
+Cada fase requiere aprobacion humana antes de avanzar. En mantenimiento, el Regression Shield va antes de tocar codigo existente.
 
-## Carpetas importantes
+En build, la unidad normal es una tarea. Un lote pequeno solo es valido si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
+
+Una aprobacion debe ser explicita. Ejemplos:
 
 ```text
-AGENTS.md            reglas operativas para que Codex lea perfiles/skills
-.codex/agents/       perfiles de trabajo para Codex
-.codex/skills/       reglas/checklists que los perfiles usan
-docs/inputs/         material para sistemas nuevos
-docs/analysis/       analisis de legacy
-docs/features/       features de mantenimiento
-templates/           plantillas copiables
+Apruebo requirements. Continua con /stark-design.
+Apruebo el prototipo. Continua con /stark-design.
+Apruebo tasks. Ejecuta /stark-build tarea 1.
 ```
 
-## Regla de oro
+## Documentacion
 
-No saltes fases. Cada documento se aprueba antes de pasar al siguiente:
-
-```text
-requirements -> prototype opcional -> design -> tasks -> codigo
-```
+- [Principios](docs/documentacion/PRINCIPIOS.md)
+- [Seguridad](docs/documentacion/SEGURIDAD.md)
+- [Quickstart](docs/documentacion/QUICKSTART.md)
+- [Referencia](docs/documentacion/REFERENCIA.md)

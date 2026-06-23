@@ -1,6 +1,6 @@
 # docs/features/
 
-Carpeta destino del pipeline de **mantenimiento** del framework SDD.
+Carpeta destino del pipeline de **mantenimiento** de stark-codex.
 
 ## Estructura
 
@@ -44,5 +44,5 @@ Estos archivos viven en `docs/` raíz (no dentro de `features/`) porque aplican 
 
 ## Lectura recomendada
 
-- [`docs/documentacion/MANTENIMIENTO.md`](../documentacion/MANTENIMIENTO.md) — guía conceptual del pipeline de mantenimiento.
-- [`docs/documentacion/Como_se_usan.md`](../documentacion/Como_se_usan.md) §5C — paso a paso operativo.
+- [`docs/documentacion/QUICKSTART.md`](../documentacion/QUICKSTART.md) — paso a paso operativo.
+- [`docs/documentacion/REFERENCIA.md`](../documentacion/REFERENCIA.md) — detalle del pipeline de mantenimiento.

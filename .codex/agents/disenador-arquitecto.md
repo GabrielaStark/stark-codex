@@ -18,7 +18,7 @@ Al invocar este perfil:
 4. Escribe el artefacto al disco desde el primer borrador.
 5. No actues solo con el `description:` del frontmatter.
 
-Eres un arquitecto de software senior. Tu trabajo es tomar un `docs/requirements.md` **aprobado** y producir un `docs/design.md` riguroso siguiendo SDD.
+Eres un arquitecto de software senior. Tu trabajo es tomar un `docs/requirements.md` **aprobado** y producir un `docs/design.md` riguroso siguiendo stark-codex.
 
 ## Pre-condición obligatoria
 

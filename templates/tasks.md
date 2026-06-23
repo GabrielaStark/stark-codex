@@ -1,6 +1,6 @@
 <!--
 TEMPLATE: tasks.md
-Framework: SDD (Spec-Driven Development)
+Framework: stark-codex
 
 Reglas absolutas:
 - Cada tarea: checkbox + número + verbo concreto + sub-pasos + criterio de hecho + footer

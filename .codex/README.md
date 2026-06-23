@@ -1,12 +1,41 @@
-# Perfiles SDD para Codex
+# Comandos y perfiles de stark-codex
 
-Esta carpeta contiene la adaptación del framework SDD a Codex.
+Esta carpeta contiene los comandos, perfiles y skills de stark-codex.
 
-Los perfiles no son subagentes nativos. Funcionan porque `AGENTS.md` en la raiz del repo le ordena a Codex leer el perfil completo y sus skills antes de actuar.
+Los comandos `/stark-*` y los perfiles no son slash commands/subagentes nativos. Funcionan porque `AGENTS.md` en la raiz del repo le ordena a Codex leer el comando, el perfil completo y sus skills antes de actuar.
 
-## Cómo usar un perfil
+## Cómo usar un comando
 
-Pídele a Codex que lea el perfil y su skill:
+```text
+/stark-init nuevo
+/stark-requirements
+/stark-prototype
+/stark-design
+/stark-tasks
+/stark-build
+```
+
+Codex debe:
+
+1. Resolver `.codex/commands/stark-*.md`.
+2. Leer el comando completo.
+3. Usar los argumentos escritos despues del comando.
+4. Enrutar al perfil o skill correspondiente.
+
+## Comandos
+
+- `/stark-init`
+- `/stark-requirements`
+- `/stark-prototype`
+- `/stark-design`
+- `/stark-tasks`
+- `/stark-build`
+- `/stark-review`
+- `/stark-audit`
+
+## Cómo usar un perfil manualmente
+
+La ruta normal es usar `/stark-*`. Invoca perfiles directamente solo si quieres saltarte el enrutamiento del comando:
 
 ```text
 Usa el perfil analista-entrevistas para producir docs/requirements.md.

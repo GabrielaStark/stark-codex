@@ -3,9 +3,9 @@ name: sdd-tasks-risk
 description: Use this skill whenever generating, validating, or editing a tasks.md file for the SDD MAINTENANCE pipeline (adding a feature to a production system). Defines task anatomy (checkbox, sequential number, action verb, sub-steps, references, EARS + invariant traceability footer), the canonical risk-ordered structure (Regression Shield FIRST → Data Delta → Backend Delta → Frontend Delta → Integration → E2E → No-Regression Validation), the five operational rules, useful patterns (spike, regression test creation, integration tasks, optional tasks), execution discipline (one task per agent session), and the mandatory validation checklist. Trigger whenever the task involves transforming an approved delta design.md into a tasks.md for maintenance. NOT for greenfield or brownfield-rewrite — use sdd-tasks for those.
 ---
 
-# SDD Tasks Risk — Constitución
+# stark-codex Tasks Risk — Constitución
 
-Este skill es la fuente de verdad para producir `docs/features/<feature>/tasks.md` en el pipeline de **mantenimiento** del framework SDD. El perfil de agente `descompositor-riesgo-mantenimiento` consulta este archivo. Cualquier `tasks.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
+Este skill es la fuente de verdad para producir `docs/features/<feature>/tasks.md` en el pipeline de **mantenimiento** de stark-codex. El perfil de agente `descompositor-riesgo-mantenimiento` consulta este archivo. Cualquier `tasks.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
 
 ## 1. Propósito del tasks.md de mantenimiento
 
@@ -323,13 +323,14 @@ Cada punto de coexistencia es una tarea propia, no se agrupan:
 
 ### Patrón correcto
 
-Idéntico a sdd-tasks: una tarea = una sesión = una revisión humana = un `[x]`.
+Idéntico a sdd-tasks: una unidad de trabajo = una sesión = una revisión humana. En mantenimiento, la unidad normal es una tarea y los lotes deben ser raros.
 
 Diferencias específicas de mantenimiento:
 
 1. **Antes de empezar la tarea 1**: confirmar que el repo está en estado limpio + suite completa de tests pasa. Si no, detener.
 2. **Después de cada tarea de Modificación**: ejecutar tests del módulo modificado **antes** de marcar `[x]`. Si rompió algo existente, no marcar.
 3. **No saltar la sección No-Regression Validation**: aunque "todo se ve bien", ejecutar la tarea final completa antes de cerrar.
+4. Regression Shield, Integration de riesgo medio/alto y No-Regression Validation siempre van solos.
 
 ### Anti-patrón fatal
 

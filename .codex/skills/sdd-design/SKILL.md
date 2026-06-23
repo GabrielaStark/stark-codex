@@ -3,7 +3,7 @@ name: sdd-design
 description: Use this skill whenever generating, validating, or editing a design.md file for Spec-Driven Development. Defines the canonical 9-section structure, the two core rules (no implementation code, reviewable in one sitting), required Mermaid diagram conventions, ADR format, error typing rules, traceability table format, and the mandatory validation checklist. Trigger whenever the task involves transforming an approved requirements.md into design.md, or when reviewing an existing design.md for compliance.
 ---
 
-# SDD Design — Constitución
+# stark-codex Design — Constitución
 
 Este skill es la fuente de verdad para producir `docs/design.md` en cualquier proyecto que use este framework. El perfil de agente `disenador-arquitecto` consulta este archivo. Cualquier `design.md` producido debe cumplir TODAS las reglas de aquí.
 

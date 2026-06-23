@@ -1,6 +1,17 @@
-# AGENTS.md — Framework SDD para Codex
+# AGENTS.md — stark-codex
 
-Este repo es un template para trabajar con Codex usando SDD.
+Este repo es un template para trabajar con Codex usando stark-codex.
+
+## Principios no negociables
+
+- Especifica todo, construye lo minimo.
+- Las specs son la fuente de verdad; el codigo es consecuencia.
+- Codex no inventa aprobaciones humanas.
+- Minimalismo no significa negligencia: seguridad, validacion, permisos, secretos y proteccion de datos no se sacrifican.
+- Cuando una fase toque superficie sensible, leer y aplicar `docs/documentacion/SEGURIDAD.md`.
+- No sobre-ingenieria: eliminar, usar estandar, usar plataforma y reducir antes de abstraer.
+- Si hay UI relevante, el prototipo visual puede validar flujo antes de design, pero no es codigo final.
+- Cuando empieza codigo, se ejecuta una unidad de trabajo aprobada por sesion, con verificacion y reporte.
 
 ## Regla central
 
@@ -12,7 +23,7 @@ Orden normal:
 2. prototipo visual opcional si hay UI
 3. `design.md`
 4. `tasks.md`
-5. una tarea por sesion
+5. una unidad de trabajo por sesion
 
 ## Perfiles
 
@@ -37,6 +48,34 @@ Usa el perfil <perfil> para producir <artefacto>. Lee el perfil completo y sus s
 ```
 
 Codex no debe tratar `description:` como instrucciones suficientes. El `description:` solo ayuda a descubrir el perfil; la fuente de verdad es el cuerpo completo del perfil mas sus skills.
+
+## Comandos `/stark-*`
+
+Los comandos viven en `.codex/commands/`. En Codex NO son slash commands nativos como en Claude Code: son instrucciones versionadas que este `AGENTS.md` convierte en protocolo operativo.
+
+Cuando el usuario escriba un comando como `/stark-requirements`, Codex debe:
+
+1. Resolver el archivo `.codex/commands/stark-requirements.md`.
+2. Leer el archivo completo antes de actuar.
+3. Parsear el frontmatter YAML del comando.
+4. Tratar el texto despues del comando como argumentos.
+5. Ejecutar el workflow del comando.
+6. Si el comando enruta a un perfil, aplicar el protocolo completo de perfiles: leer `.codex/agents/<perfil>.md` y todos sus skills antes de actuar.
+7. Escribir artefactos al disco cuando el comando o perfil lo indique.
+8. Respetar gates humanos.
+
+Si el comando no existe, detenerse y reportar el path faltante.
+
+Comandos disponibles:
+
+- `/stark-init`
+- `/stark-requirements`
+- `/stark-prototype`
+- `/stark-design`
+- `/stark-tasks`
+- `/stark-build`
+- `/stark-review`
+- `/stark-audit`
 
 ## Skills
 
@@ -68,7 +107,7 @@ Los skills declarados en el frontmatter de un perfil son obligatorios. No son op
 
 ### Ejecucion
 
-- `ejecutor-tarea-sdd`: ejecuta una tarea de `tasks.md` o `docs/features/<feature>/tasks.md`
+- `ejecutor-tarea-sdd`: ejecuta una unidad de trabajo de `tasks.md` o `docs/features/<feature>/tasks.md`
 
 ## Skills auxiliares
 
@@ -84,6 +123,9 @@ Los skills declarados en el frontmatter de un perfil son obligatorios. No son op
 - Escribir artefactos al disco, no solo en chat.
 - Si una fase exige confirmacion, pedirla antes de continuar.
 - Si una tarea falla por falta de informacion, detenerse y preguntar.
+- La unidad de trabajo por defecto es una tarea. Solo se permite un lote pequeno si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
+- Antes de proponer una abstraccion, dependencia o capa nueva, justificar por que no basta eliminar/reducir/usar estandar/usar plataforma.
+- En cambios con datos, permisos, autenticacion, autorizacion o entradas externas, incluir validacion y riesgo de seguridad en requirements/design/tasks.
 - Si el perfil exige revisar por secciones, no entregar todo el artefacto de golpe salvo que el usuario lo pida explicitamente.
 - Si el usuario pide "continua" despues de una pausa, releer el artefacto parcial en disco y continuar desde ahi.
 - Para imagenes locales, usar la capacidad de vision disponible (`view_image` si existe) con el path completo.

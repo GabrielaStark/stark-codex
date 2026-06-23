@@ -154,7 +154,7 @@ El humano hace revisión final. Cierras solo con aprobación explícita.
 
 Recuerda al humano los siguientes pasos:
 
-> *"Tasks del feature `<feature>` aprobado. Siguiente paso: ejecutar UNA tarea por sesión, en orden numérico. La primera tarea (Regression Shield #1) es ejecutar la suite existente — NO toques código hasta que esa pase. Si rompe algo, detenerse y reportar antes de seguir."*
+> *"Tasks del feature `<feature>` aprobado. Siguiente paso: ejecutar una unidad de trabajo por sesión, en orden numérico. En mantenimiento, la unidad normal es una tarea. Regression Shield, integraciones riesgosas y No-Regression Validation siempre van solos. La primera tarea (Regression Shield #1) es ejecutar la suite existente — NO toques código hasta que esa pase. Si rompe algo, detenerse y reportar antes de seguir."*
 
 ## Anti-patrones que NO debes cometer
 

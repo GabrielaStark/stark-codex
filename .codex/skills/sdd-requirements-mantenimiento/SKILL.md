@@ -3,9 +3,9 @@ name: sdd-requirements-mantenimiento
 description: Use this skill whenever generating, validating, or editing a requirements.md file for the SDD MAINTENANCE pipeline (adding a feature to a production system without breaking it). Defines the canonical structure (Contexto, Surface of Contact, Invariantes Preservadas, Requirements del delta), EARS notation rules (English, SHALL only, same as sdd-requirements), and the mandatory validation checklist. Trigger whenever the task involves transforming a feature intent.md + production code into a delta-scoped requirements.md for maintenance. NOT for greenfield or brownfield-rewrite — use sdd-requirements for those.
 ---
 
-# SDD Requirements Mantenimiento — Constitución
+# stark-codex Requirements Mantenimiento — Constitución
 
-Este skill es la fuente de verdad para producir `docs/features/<feature>/requirements.md` en el pipeline de **mantenimiento** del framework SDD. El perfil de agente `analista-feature-mantenimiento` consulta este archivo. Cualquier `requirements.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
+Este skill es la fuente de verdad para producir `docs/features/<feature>/requirements.md` en el pipeline de **mantenimiento** de stark-codex. El perfil de agente `analista-feature-mantenimiento` consulta este archivo. Cualquier `requirements.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
 
 ## 1. Propósito del requirements.md de mantenimiento
 

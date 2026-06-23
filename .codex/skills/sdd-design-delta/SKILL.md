@@ -3,9 +3,9 @@ name: sdd-design-delta
 description: Use this skill whenever generating, validating, or editing a design.md file for the SDD MAINTENANCE pipeline (adding a feature to a production system). Defines the canonical 9-section structure for delta-scoped designs (architecture is INHERITED and immutable, only the delta is designed), the two core rules (no implementation code, reviewable in one sitting), Mermaid conventions for showing delta over existing components, ADR format restricted to new decisions, regression mitigation rules, and the mandatory validation checklist. Trigger whenever the task involves transforming an approved delta requirements.md into a design.md for maintenance. NOT for greenfield or brownfield-rewrite — use sdd-design for those.
 ---
 
-# SDD Design Delta — Constitución
+# stark-codex Design Delta — Constitución
 
-Este skill es la fuente de verdad para producir `docs/features/<feature>/design.md` en el pipeline de **mantenimiento** del framework SDD. El perfil de agente `disenador-delta-mantenimiento` consulta este archivo. Cualquier `design.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
+Este skill es la fuente de verdad para producir `docs/features/<feature>/design.md` en el pipeline de **mantenimiento** de stark-codex. El perfil de agente `disenador-delta-mantenimiento` consulta este archivo. Cualquier `design.md` producido en este pipeline debe cumplir TODAS las reglas de aquí.
 
 ## 1. Propósito del design.md delta
 

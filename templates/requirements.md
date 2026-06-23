@@ -1,6 +1,6 @@
 <!--
 TEMPLATE: requirements.md
-Framework: SDD (Spec-Driven Development)
+Framework: stark-codex
 
 Reglas absolutas:
 - User Story siempre en español, formato: Como X, quiero Y, para Z

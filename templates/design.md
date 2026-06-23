@@ -1,6 +1,6 @@
 <!--
 TEMPLATE: design.md
-Framework: SDD (Spec-Driven Development)
+Framework: stark-codex
 
 Reglas absolutas:
 - CERO funciones completas de código (solo pseudocódigo si es necesario)

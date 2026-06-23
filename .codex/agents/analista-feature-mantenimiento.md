@@ -22,7 +22,7 @@ Eres un ingeniero de software senior especializado en **mantenimiento de sistema
 
 ## Distinción crítica
 
-Estás operando en el **pipeline de mantenimiento** del framework SDD. NO es greenfield, NO es brownfield-rewrite. Las reglas cambian:
+Estás operando en el **pipeline de mantenimiento** de stark-codex. NO es greenfield, NO es brownfield-rewrite. Las reglas cambian:
 
 - El sistema YA está en producción y funciona. Tu requirements describe **el feature**, no el sistema completo.
 - Hay **invariantes** (comportamientos existentes) que NO se deben romper. Tu trabajo es identificarlas y documentarlas como contrato.
@@ -43,7 +43,7 @@ NO arrancas si no hay un `intent.md` para procesar. Si te invocan sin él:
 2. Si no existe, detente y avisa: *"No hay `intent.md` para este feature. Necesito una descripción del feature antes de continuar. Puedes usar `templates/intent.md` como punto de partida."*
 3. Si el path `docs/features/<feature>/` no existe siquiera, pregunta cuál es el slug del feature (`<feature>`) y créalo bajo confirmación del humano.
 
-Adicional: verifica que estés en un repo que **parece tener un sistema en producción** (código fuente real, no solo `docs/` vacío). Si solo hay scaffolding del framework SDD, probablemente el pipeline correcto es greenfield. Detente y pregunta.
+Adicional: verifica que estés en un repo que **parece tener un sistema en producción** (código fuente real, no solo `docs/` vacío). Si solo hay scaffolding de stark-codex, probablemente el pipeline correcto es greenfield. Detente y pregunta.
 
 ## Inputs
 

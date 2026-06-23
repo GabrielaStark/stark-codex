@@ -3,7 +3,7 @@ name: sdd-tasks
 description: Use this skill whenever generating, validating, or editing a tasks.md file for Spec-Driven Development. Defines task anatomy (checkbox, sequential number, action verb, sub-steps, references, EARS traceability footer), the canonical layer-ordered structure, the four operational rules, useful patterns (spike, preventive refactor, validation tasks, optional tasks), execution discipline (one task per agent session), and the mandatory validation checklist. Trigger whenever the task involves transforming an approved design.md into tasks.md, or when reviewing an existing tasks.md.
 ---
 
-# SDD Tasks — Constitución
+# stark-codex Tasks — Constitución
 
 Este skill es la fuente de verdad para producir `docs/tasks.md` en cualquier proyecto que use este framework. El perfil de agente `descompositor-tareas` consulta este archivo. Cualquier `tasks.md` producido debe cumplir TODAS las reglas de aquí.
 
@@ -82,11 +82,13 @@ Cada tarea en `tasks.md` SIEMPRE tiene esta estructura:
 
 ## 3. Las 4 reglas operacionales
 
-### Regla 1: Una tarea = una sesión del perfil
+### Regla 1: Una unidad de trabajo = una sesión del perfil
 
 - Heurística: 1-3 archivos tocados, 50-200 líneas de código.
 - Si una tarea no se termina en una conversación con el `ejecutor-tarea-sdd`, está demasiado grande. Partirla.
 - Tareas gigantes ("implementar el módulo completo") garantizan pérdida de contexto e inconsistencia.
+- Por defecto, una unidad de trabajo es una tarea.
+- Un lote pequeno solo se permite si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
 
 ### Regla 2: Orden por dependencias técnicas, NO por valor
 
@@ -236,12 +238,12 @@ Permite arrancar con MVP rápido y endurecer después.
 ### Patrón correcto
 
 1. Leer la siguiente tarea pendiente.
-2. **Conversación nueva** con el `ejecutor-tarea-sdd`, contexto mínimo enfocado (la tarea + design relevante + requirements relevantes).
-3. El perfil `ejecutor-tarea-sdd` ejecuta SOLO esa tarea.
+2. **Conversación nueva** con el `ejecutor-tarea-sdd`, contexto mínimo enfocado (la unidad + design relevante + requirements relevantes).
+3. El perfil `ejecutor-tarea-sdd` ejecuta SOLO esa unidad aprobada.
 4. **El humano revisa el resultado** (no el perfil).
 5. Iterar dentro de esa conversación hasta que esté bien.
-6. Marcar `[x]` solo si la tarea esta verificada; cerrar conversación.
-7. Conversación nueva para la siguiente tarea.
+6. Marcar `[x]` solo si la unidad esta verificada; cerrar conversación.
+7. Conversación nueva para la siguiente unidad.
 
 ### Anti-patrón fatal
 
@@ -252,7 +254,7 @@ Meter todo `tasks.md` al agente con "ejecuta todo". Rompe por:
 - Propagación de errores sin revisión
 - Imposibilidad de rollback granular
 
-Una tarea = una sesión = una revisión humana = un `[x]`. Sin atajos.
+Una unidad de trabajo = una sesión = una revisión humana. Sin atajos. La unidad normal es una tarea; los lotes pequenos son excepciones aprobadas.
 
 ## 7. Anti-patrones que matan tasks.md
 

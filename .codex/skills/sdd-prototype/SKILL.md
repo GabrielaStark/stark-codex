@@ -3,7 +3,7 @@ name: sdd-prototype
 description: Use when generating or validating a non-functional clickable mockup for SDD. Supports docs/prototype/ for construction and docs/features/<feature>/prototype/ for maintenance.
 ---
 
-# SDD Prototype — Constitucion
+# stark-codex Prototype — Constitucion
 
 Este skill gobierna la fase opcional de prototipo visual del framework.
 
@@ -159,4 +159,3 @@ Plataformas comunes:
 - [ ] No hay persistencia real.
 - [ ] No se introdujo framework con build.
 - [ ] Cambios estructurales fueron enviados a la valvula correcta.
-
