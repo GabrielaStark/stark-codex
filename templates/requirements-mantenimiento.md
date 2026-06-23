@@ -2,7 +2,7 @@
 
 > Feature de mantenimiento sobre el sistema `<nombre-sistema>`.
 > Este documento describe **el delta** (lo que se añade), no el sistema completo.
-> Generado por `analista-feature-mantenimiento` siguiendo el skill `sdd-requirements-mantenimiento`.
+> Generado por el skill `stark-requirements` (caso mantenimiento, reglas en references/mantenimiento.md).
 
 ## Contexto
 

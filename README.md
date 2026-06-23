@@ -98,9 +98,26 @@ rm -rf /tmp/stark-codex
 Para mantenimiento, antes del primer feature genera el sustrato del repo:
 
 ```text
-Usa la skill onboarding para generar docs/CODEX.md y docs/BIG_PICTURE.md.
-Usa la skill reglas-negocio para generar docs/REGLAS_DE_NEGOCIO.md.
+$onboarding        (genera docs/CODEX.md y docs/BIG_PICTURE.md)
+$reglas-negocio    (genera docs/REGLAS_DE_NEGOCIO.md)
 ```
+
+## Verifica tu instalacion
+
+Antes de entregar el repo a un dev, confirma en ~2 minutos que Codex carga los skills de forma nativa. Abre Codex en el repo (`codex`) y prueba:
+
+```text
+1. /skills
+   → deben aparecer los 8 stark-* + onboarding + reglas-negocio.
+
+2. $stark-init nuevo
+   → Codex detecta el caso y prepara docs/inputs/ SIN avanzar a requirements.
+
+3. levanta los requirements de este proyecto
+   → invocacion implicita: Codex debe elegir stark-requirements por su description.
+```
+
+Si los tres pasos responden bien, la instalacion esta lista. Si `/skills` no lista los skills, tu version de Codex usa otra ruta de descubrimiento: revisa que `.codex/skills/` este en la raiz del repo y reinicia Codex.
 
 ## Cuando NO usarlo
 
@@ -108,31 +125,41 @@ No uses stark-codex para scripts desechables, experimentos de una tarde o cambio
 
 ## Como funciona en Codex
 
-La ruta normal es escribir comandos `/stark-*`. Codex los interpreta porque `AGENTS.md` le ordena leer `.codex/commands/stark-*.md`.
+stark-codex usa solo primitivas **nativas** de Codex: `AGENTS.md` (constitucion que
+Codex auto-carga), **skills** (`.codex/skills/`, una por fase) y `.codex/config.toml`
+(refuerzo de gates por motor). No hay comandos ni subagentes simulados.
+
+Cada fase es un skill. Se invoca de dos formas:
+
+- **Explicita**: `$stark-requirements` (o el menu `/skills`).
+- **Implicita**: describe la tarea ("levanta los requirements de este feature") y
+  Codex elige el skill por su `description`.
 
 ```text
-/stark-init nuevo
-/stark-requirements
-/stark-prototype
-/stark-design
-/stark-tasks
-/stark-build
+$stark-init nuevo
+$stark-requirements
+$stark-prototype
+$stark-design
+$stark-tasks
+$stark-build
 ```
 
-Cada comando enruta a un perfil de `.codex/agents/`, y cada perfil carga sus reglas desde `.codex/skills/`.
-
-Comandos disponibles:
+Skills disponibles:
 
 ```text
-/stark-init [nuevo|reingenieria|mantenimiento] [feature]
-/stark-requirements [feature]
-/stark-prototype [feature]
-/stark-design [feature]
-/stark-tasks [feature]
-/stark-build [tarea]
-/stark-review
-/stark-audit
+stark-init [nuevo|reingenieria|mantenimiento|prototipo] [feature]
+stark-requirements [feature]
+stark-prototype [feature]
+stark-design [feature]
+stark-tasks [feature]
+stark-build [tarea]
+stark-review
+stark-audit
 ```
+
+Cada skill detecta internamente el caso de uso y carga sus reglas canonicas desde su
+propio `references/`. El detalle de la arquitectura nativa esta en
+[Arquitectura Codex](docs/documentacion/ARQUITECTURA_CODEX.md).
 
 El prototipo es una maqueta clickable no funcional. Sirve para validar flujo visual antes de design. No decide stack final y no se reutiliza como codigo de produccion.
 
@@ -140,11 +167,12 @@ El prototipo es una maqueta clickable no funcional. Sirve para validar flujo vis
 
 ```text
 stark-codex/
-├── AGENTS.md
+├── AGENTS.md                 # constitucion (Codex la auto-carga)
 ├── .codex/
-│   ├── commands/
-│   ├── agents/
-│   └── skills/
+│   ├── config.toml           # aprobacion, sandbox, modelo
+│   └── skills/               # un skill por fase + auxiliares
+│       └── stark-*/
+│           └── references/   # reglas canonicas (EARS, Kiro-strict, checklist)
 ├── docs/
 │   ├── inputs/
 │   ├── analysis/
@@ -185,9 +213,9 @@ En build, la unidad normal es una tarea. Un lote pequeno solo es valido si el hu
 Una aprobacion debe ser explicita. Ejemplos:
 
 ```text
-Apruebo requirements. Continua con /stark-design.
-Apruebo el prototipo. Continua con /stark-design.
-Apruebo tasks. Ejecuta /stark-build tarea 1.
+Apruebo requirements. Continua con $stark-design.
+Apruebo el prototipo. Continua con $stark-design.
+Apruebo tasks. Ejecuta $stark-build tarea 1.
 ```
 
 ## Documentacion

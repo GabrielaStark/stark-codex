@@ -46,7 +46,7 @@ Cada decision de `design.md` debe rastrearse a requirements. Cada tarea debe ind
 
 ## 6. Codex como ejecutor disciplinado
 
-En Codex los perfiles no son subagentes nativos. Son instrucciones versionadas. `AGENTS.md` convierte `.codex/agents/<perfil>.md` y `.codex/skills/<skill>/SKILL.md` en protocolo operativo.
+stark-codex usa primitivas nativas de Codex: `AGENTS.md` (constitucion auto-cargada) y skills en `.codex/skills/<skill>/SKILL.md` (uno por fase). Codex elige el skill por su `description` o por invocacion explicita (`$stark-<fase>`), lee su `references/` y ejecuta el workflow. No hay subagentes ni comandos simulados.
 
 ## 7. Una unidad de trabajo por sesion
 

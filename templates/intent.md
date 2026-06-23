@@ -2,7 +2,7 @@
 
 > Template para el input del pipeline de mantenimiento.
 > Cópiate este archivo a `docs/features/<slug-del-feature>/intent.md` y llénalo.
-> El agente `analista-feature-mantenimiento` lo lee como punto de partida.
+> El skill `stark-requirements` (caso mantenimiento) lo lee como punto de partida.
 
 ## Qué queremos
 

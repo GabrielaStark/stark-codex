@@ -1,0 +1,64 @@
+# =============================================================================
+# stark-codex · Configuracion de proyecto para OpenAI Codex
+# =============================================================================
+#
+# QUE ES ESTE ARCHIVO
+# Codex lee `.codex/config.toml` del proyecto al abrir el repo (lo descubre
+# subiendo desde el directorio actual hasta la raiz). Es config NATIVA de Codex,
+# no una convencion de stark-codex. Su precedencia es:
+#   flags de CLI > perfil > .codex/config.toml (este) > ~/.codex/config.toml > defaults
+#
+# POR QUE EXISTE EN EL TEMPLATE
+# stark-codex se basa en gates humanos (specs antes que codigo, aprobacion por
+# fase). Este archivo refuerza ese principio a nivel MOTOR, no solo por disciplina
+# del modelo: hace que Codex pida confirmacion antes de ejecutar acciones con
+# efecto y acota lo que puede tocar sin permiso.
+#
+# COMO AJUSTARLO
+# Son defaults conservadores pensados para trabajo guiado por specs. Si tu flujo
+# pide otra cosa (CI, automatizacion sin humano, etc.), cambia los valores aqui o
+# sobreescribelos con un perfil / flags de CLI. Reinicia Codex tras editar.
+# -----------------------------------------------------------------------------
+
+# Modelo sugerido del template. Cambialo al que uses; si lo quitas, Codex toma el
+# de tu ~/.codex/config.toml.
+model = "gpt-5.5"
+
+# Esfuerzo de razonamiento por defecto. "medium" equilibra costo y profundidad
+# para fases de spec; sube a "high" en design/arquitectura complejos.
+model_reasoning_effort = "medium"
+
+# Politica de aprobacion. "on-request" = Codex pide confirmacion cuando una accion
+# lo amerita (ejecutar comandos con efecto, escrituras sensibles). Es el refuerzo
+# del gate humano de stark-codex en la fase de build.
+#   Alternativas nativas: "untrusted" (mas estricto), "on-failure", "never".
+approval_policy = "on-request"
+
+# Sandbox. "workspace-write" = Codex puede leer todo el repo y escribir dentro del
+# workspace, pero red y rutas fuera del proyecto quedan restringidas salvo
+# aprobacion. Coherente con "escribir artefactos al disco" sin dar via libre.
+#   Alternativas nativas: "read-only" (solo lectura), "danger-full-access".
+sandbox_mode = "workspace-write"
+
+# -----------------------------------------------------------------------------
+# Skills de stark-codex (informativo)
+# -----------------------------------------------------------------------------
+# Los skills viven en `.codex/skills/<nombre>/SKILL.md` y Codex los descubre solo.
+# Se invocan con `$stark-requirements`, `/skills`, o de forma implicita cuando la
+# tarea coincide con su `description`. No requieren registro aqui.
+#
+# Para DESACTIVAR un skill sin borrarlo, agrega un bloque como este y reinicia:
+#
+# [[skills.config]]
+# name = "stark-audit"
+# enabled = false
+
+# -----------------------------------------------------------------------------
+# MCP servers (opcional)
+# -----------------------------------------------------------------------------
+# Si el proyecto necesita herramientas externas via Model Context Protocol,
+# declaralas aqui (solo en proyectos de confianza). Ejemplo:
+#
+# [mcp_servers.nombre]
+# command = "npx"
+# args = ["-y", "@scope/paquete-mcp"]

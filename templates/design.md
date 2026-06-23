@@ -11,7 +11,7 @@ Reglas absolutas:
 - Total entre 300-800 líneas; si excede 800, partir el feature
 
 Antes de cerrar este archivo, ejecutar el checklist de auto-validación
-definido en .codex/skills/sdd-design/SKILL.md
+definido en .codex/skills/stark-design/references/construccion.md
 -->
 
 # Design: [Nombre del feature o sistema]

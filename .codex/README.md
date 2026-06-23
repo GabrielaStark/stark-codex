@@ -1,68 +1,65 @@
-# Comandos y perfiles de stark-codex
+# .codex/ — Skills y configuracion de stark-codex
 
-Esta carpeta contiene los comandos, perfiles y skills de stark-codex.
-
-Los comandos `/stark-*` y los perfiles no son slash commands/subagentes nativos. Funcionan porque `AGENTS.md` en la raiz del repo le ordena a Codex leer el comando, el perfil completo y sus skills antes de actuar.
-
-## Cómo usar un comando
+Esta carpeta contiene las piezas nativas de Codex que implementan stark-codex.
 
 ```text
-/stark-init nuevo
-/stark-requirements
-/stark-prototype
-/stark-design
-/stark-tasks
-/stark-build
+.codex/
+├── config.toml          # config de proyecto: aprobacion, sandbox, modelo
+└── skills/              # un skill por fase + auxiliares
+    ├── stark-init/
+    ├── stark-requirements/
+    │   └── references/  # reglas canonicas verbatim (EARS, Kiro-strict, checklist)
+    ├── stark-prototype/
+    ├── stark-design/
+    ├── stark-tasks/
+    ├── stark-build/
+    ├── stark-review/
+    ├── stark-audit/
+    ├── onboarding/
+    └── reglas-negocio/
 ```
 
-Codex debe:
+## Skills
 
-1. Resolver `.codex/commands/stark-*.md`.
-2. Leer el comando completo.
-3. Usar los argumentos escritos despues del comando.
-4. Enrutar al perfil o skill correspondiente.
+Un **skill** es un directorio con un `SKILL.md` (frontmatter `name` + `description`)
+y, opcionalmente, `references/` (documentacion que el skill consulta). Codex los
+descubre solo en `.codex/skills/`.
 
-## Comandos
+### Como se invoca un skill
 
-- `/stark-init`
-- `/stark-requirements`
-- `/stark-prototype`
-- `/stark-design`
-- `/stark-tasks`
-- `/stark-build`
-- `/stark-review`
-- `/stark-audit`
+- **Explicito**: escribe `$stark-requirements` o abre el menu con `/skills`.
+- **Implicito**: describe la tarea ("levanta los requirements de este feature") y
+  Codex elige el skill cuyo `description` coincide.
 
-## Cómo usar un perfil manualmente
+Codex entonces lee el `SKILL.md` completo, sigue su workflow, lee las `references/`
+que el caso indique, escribe los artefactos al disco y ejecuta el checklist de
+auto-validacion antes de cerrar.
 
-La ruta normal es usar `/stark-*`. Invoca perfiles directamente solo si quieres saltarte el enrutamiento del comando:
+### Skills disponibles
 
-```text
-Usa el perfil analista-entrevistas para producir docs/requirements.md.
-Lee .codex/agents/analista-entrevistas.md completo y aplica los skills declarados en su frontmatter.
-```
+| Skill | Fase | Que hace |
+|---|---|---|
+| `stark-init` | 1 | Detecta el caso de uso y prepara el sustrato |
+| `stark-requirements` | 2 | Levanta `requirements.md` (nuevo / reingenieria / mantenimiento) |
+| `stark-prototype` | 3 (opc.) | Mockup no funcional para validar UI |
+| `stark-design` | 4 | `design.md` completo o delta de mantenimiento |
+| `stark-tasks` | 5 | `tasks.md` por dependencia tecnica o por riesgo |
+| `stark-build` | 6 | Ejecuta una unidad de trabajo aprobada y la verifica |
+| `stark-review` | transversal | Revisa el diff actual contra los principios |
+| `stark-audit` | transversal | Audita el repo completo |
+| `onboarding` | sustrato | Genera `docs/CODEX.md` y `docs/BIG_PICTURE.md` |
+| `reglas-negocio` | sustrato | Genera `docs/REGLAS_DE_NEGOCIO.md` |
 
-Codex debe:
+## references/
 
-1. Leer `.codex/agents/<perfil>.md`.
-2. Leer cada skill listado en el frontmatter desde `.codex/skills/<skill>/SKILL.md`.
-3. Seguir el workflow del perfil.
-4. Escribir el artefacto al disco.
-5. Ejecutar el checklist del skill antes de cerrar.
+Las reglas de formato y los checklists de cada fase (la "constitucion" de cada
+artefacto) viven en `references/` dentro de su skill. El `SKILL.md` lleva el
+workflow y enruta por caso; las `references/` llevan el detalle absoluto. Cada skill
+de fase indica cual reference leer segun el caso (`construccion.md`, `mantenimiento.md`,
+`modernizacion.md`, `reglas.md`).
 
-## Perfiles
+## config.toml
 
-- `analista-entrevistas`
-- `arqueologo-codigo`
-- `curador-modernizacion-legacy`
-- `prototipador-visual`
-- `disenador-arquitecto`
-- `descompositor-tareas`
-- `analista-feature-mantenimiento`
-- `disenador-delta-mantenimiento`
-- `descompositor-riesgo-mantenimiento`
-- `ejecutor-tarea-sdd`
-
-## Nota
-
-Estos perfiles son instrucciones versionadas. El archivo `AGENTS.md` en la raíz explica cómo debe interpretarlos Codex.
+`config.toml` es config nativa de Codex a nivel proyecto. Refuerza los gates a nivel
+motor (politica de aprobacion, sandbox) y sugiere modelo. Esta documentado linea por
+linea dentro del archivo. La constitucion del framework vive en `AGENTS.md` (raiz).

@@ -9,7 +9,7 @@
 
 ## Fuentes Analizadas
 
-- `docs/requirements.md` generado por `arqueologo-codigo`
+- `docs/requirements.md` generado por el skill `stark-requirements` (caso reingenieria)
 - `docs/inputs/...`
 - Codigo legacy revisado
 

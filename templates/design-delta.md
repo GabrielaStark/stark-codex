@@ -2,7 +2,7 @@
 
 > Diseño de mantenimiento sobre `<nombre-sistema>`.
 > Describe **el delta**. La arquitectura existente se considera inmutable y se referencia, no se rediseña.
-> Generado por `disenador-delta-mantenimiento` siguiendo el skill `sdd-design-delta`.
+> Generado por el skill `stark-design` (caso mantenimiento, reglas en references/mantenimiento.md).
 
 ## 1. Overview del Delta
 

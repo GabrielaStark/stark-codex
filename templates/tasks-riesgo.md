@@ -2,7 +2,7 @@
 
 > Feature de mantenimiento sobre `<nombre-sistema>`.
 > Orden por **riesgo de regresión**, no por capa arquitectónica.
-> Generado por `descompositor-riesgo-mantenimiento` siguiendo el skill `sdd-tasks-risk`.
+> Generado por el skill `stark-tasks` (caso mantenimiento, reglas en references/mantenimiento.md).
 
 ## Regression Shield
 

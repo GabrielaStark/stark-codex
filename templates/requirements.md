@@ -10,7 +10,7 @@ Reglas absolutas:
 - Cero implementación (stack, librerías, frameworks van en design.md)
 
 Antes de cerrar este archivo, ejecutar el checklist de auto-validación
-definido en .codex/skills/sdd-requirements/SKILL.md
+definido en .codex/skills/stark-requirements/references/construccion.md
 -->
 
 # Requirements: [Nombre del feature o sistema]
@@ -100,7 +100,7 @@ Ejemplo:
 - **[Término]**: [definición]
 
 <!--
-Si este es un requirements producido por el arqueologo-codigo, agregar también:
+Si este es un requirements del caso reingenieria (skill stark-requirements), agregar también:
 
 ## Detected Anomalies
 [Comportamientos detectados clasificados como probables bugs.]

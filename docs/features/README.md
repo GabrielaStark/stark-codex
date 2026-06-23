@@ -24,12 +24,12 @@ docs/features/
 1. Crea la carpeta `docs/features/<slug-del-feature>/`.
 2. Copia el template: `cp templates/intent.md docs/features/<slug>/intent.md`.
 3. Edita el `intent.md` describiendo el feature.
-4. Invoca al primer agente del pipeline:
+4. Invoca el skill de requirements (Codex opera en modo mantenimiento al detectar el feature):
    ```
-   Usa el perfil analista-feature-mantenimiento para producir
-   docs/features/<slug>/requirements.md
+   $stark-requirements <slug>
    ```
-5. Si el feature tiene UI, puedes invocar `prototipador-visual` para generar `docs/features/<slug>/prototype/`.
+   o describe la tarea: "levanta los requirements del feature `<slug>`".
+5. Si el feature tiene UI, invoca `$stark-prototype <slug>` para generar `docs/features/<slug>/prototype/`.
 6. Pasa por los gates humanos (requirements → prototype opcional → design → tasks) y ejecuta tarea por sesión.
 
 ## Sustrato recomendado (en `docs/` raíz, no aquí)
@@ -40,7 +40,7 @@ Antes de empezar el primer feature de mantenimiento sobre un sistema, conviene g
 - `docs/BIG_PICTURE.md` — radiografía arquitectónica (skill `onboarding`)
 - `docs/REGLAS_DE_NEGOCIO.md` — reglas de negocio (skill `reglas-negocio`)
 
-Estos archivos viven en `docs/` raíz (no dentro de `features/`) porque aplican al sistema completo, no a un feature específico. Los perfiles del pipeline de mantenimiento los leen como sustrato si existen.
+Estos archivos viven en `docs/` raíz (no dentro de `features/`) porque aplican al sistema completo, no a un feature específico. Los skills del pipeline de mantenimiento los leen como sustrato si existen.
 
 ## Lectura recomendada
 

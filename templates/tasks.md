@@ -11,7 +11,7 @@ Reglas absolutas:
 - Cada criterio EARS del requirements.md debe estar referenciado en al menos una tarea
 
 Antes de cerrar este archivo, ejecutar el checklist de auto-validación
-definido en .codex/skills/sdd-tasks/SKILL.md
+definido en .codex/skills/stark-tasks/references/construccion.md
 
 Anatomía de tarea:
 - [ ] N. [Verbo] [objeto concreto]
