@@ -1,20 +1,49 @@
 # stark-codex
 
-> Especificacion exhaustiva, implementacion minima. Especifica todo, construye lo minimo.
+Framework de desarrollo guiado por especificaciones para OpenAI Codex.
 
-stark-codex es un framework para trabajar con Codex usando specs primero: requirements claros, prototipos cuando hay UI, design suficiente, tareas verificables, seguridad por defecto y cero sobre-ingenieria especulativa.
+> Especifica todo. Construye lo minimo. Aprueba cada fase. Implementa una unidad de trabajo a la vez.
+
+stark-codex ayuda a trabajar con Codex sin caer en "prompt directo -> mucho codigo -> dificil de revisar". Convierte una idea en specs revisables, prototipos cuando hay UI, design suficiente, tareas verificables y builds pequenos con seguridad por defecto.
 
 ## Que problema resuelve
 
 Codex puede escribir codigo muy rapido. El problema es que, sin estructura, tambien puede construir cosas que nadie pidio, romper comportamiento existente o generar una app dificil de revisar.
 
-stark-codex le pone disciplina:
+stark-codex le pone disciplina al flujo:
 
 ```text
-requirements -> prototipo opcional -> design -> tasks -> una unidad de trabajo por sesion
+Idea
+  |
+  v
+Requirements
+  |
+  v
+Prototype opcional
+  |
+  v
+Design
+  |
+  v
+Tasks
+  |
+  v
+Build
+  |
+  v
+Review
 ```
 
 Las specs son la fuente de verdad. El codigo es consecuencia.
+
+## Por que no solo pedirle codigo a Codex
+
+| Enfoque | Resultado |
+|---|---|
+| Prompt directo a Codex | Codigo rapido, riesgo alto, decisiones implicitas, revision dificil |
+| stark-codex | Codigo mas lento, riesgo menor, decisiones visibles, revision por fases |
+
+El objetivo no es que Codex escriba mas codigo. Es que escriba el codigo correcto, en el momento correcto, con el menor diseno necesario.
 
 ## Principios
 
