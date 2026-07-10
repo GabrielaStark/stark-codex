@@ -1,17 +1,23 @@
 # Referencia de stark-codex
 
+Este archivo es una consulta operativa. Para aprender el flujo desde cero, usa
+[QUICKSTART.md](QUICKSTART.md). Para instrucciones globales, config, skills, MCP,
+plugins y subagentes, usa [HERRAMIENTAS_CODEX.md](HERRAMIENTAS_CODEX.md).
+
 ## Conceptos
 
-**Skill**: directorio en `.codex/skills/<nombre>/` con un `SKILL.md` (workflow +
-enrutamiento) y, opcionalmente, `references/`. Es la unidad nativa de Codex. Una por
-fase del pipeline.
+**Skill**: directorio con un `SKILL.md` (workflow + enrutamiento) y, opcionalmente,
+`references/`, scripts y assets. Es la unidad de workflow de Codex. Este template
+los conserva en `.codex/skills/`; consulta la nota de compatibilidad de rutas en
+[ARQUITECTURA_CODEX.md](ARQUITECTURA_CODEX.md#rutas-y-compatibilidad).
 
 **Reference**: archivo en `.codex/skills/<skill>/references/` con las reglas
 canónicas, el formato y el checklist de una fase. El skill lo carga según el caso.
 
 **Template**: punto de partida en `templates/`.
 
-**Gate**: aprobación humana obligatoria entre fases.
+**Gate**: aprobación humana obligatoria entre fases, persistida en el frontmatter
+del artefacto aprobado.
 
 **Checklist de seguridad**: reglas transversales en `docs/documentacion/SEGURIDAD.md`.
 
@@ -108,6 +114,18 @@ docs/features/<feature>/tasks.md
 - En mantenimiento, ninguna modificación de código existente ocurre antes del
   Regression Shield.
 
+## STARK frente a permisos de Codex
+
+| Decisión | La controla | Ejemplo |
+|---|---|---|
+| aprobar contenido de una spec | gate de STARK | `Apruebo design` |
+| permitir una acción técnica | sandbox/aprobaciones de Codex | permitir red o escritura externa |
+| elegir el workflow | skill | `$stark-tasks` |
+| conectar una herramienta externa | MCP/plugin | GitHub, Figma, documentación |
+
+Autorizar un comando no aprueba una spec. Aprobar una spec tampoco concede acceso a
+red, secretos o rutas externas.
+
 ## Unidad de trabajo
 
 La unidad normal de build es una tarea de `tasks.md`.
@@ -128,6 +146,17 @@ migraciones destructivas, pagos, integraciones riesgosas y lógica de negocio cr
 
 Un gate está aprobado solo cuando el humano lo dice explícitamente. Que un archivo
 exista no significa que esté aprobado.
+
+Tras la frase explícita, Codex actualiza el artefacto correspondiente:
+
+```yaml
+status: approved
+approved_by: human
+approved_at: 2026-07-10T12:00:00-06:00
+```
+
+Las fases posteriores exigen ese estado. Los artefactos antiguos sin frontmatter se
+tratan como `draft` hasta que el humano los apruebe.
 
 Frases válidas:
 
@@ -171,10 +200,20 @@ romper comportamiento actual.
 
 ## Troubleshooting rápido
 
-- Si Codex no toma un skill por su nombre, invócalo explícito con `$stark-<fase>` o
-  describe la tarea para disparar la invocación implícita.
+- Si el framework parece incompleto, ejecuta `bash scripts/check-framework.sh` en la
+  terminal.
+- Si el script pasa pero Codex no ve los skills, abre `/skills`. Las rutas de skills
+  cambiaron entre versiones; revisa
+  [HERRAMIENTAS_CODEX.md](HERRAMIENTAS_CODEX.md#3-skills) antes de mover archivos.
+- Si Codex no toma un skill visible por su nombre, invócalo explícito con
+  `$stark-<fase>` o describe el resultado para disparar la invocación implícita.
 - Si Codex no aplica las reglas de formato, pídele: `Lee completa la reference del
   caso en .codex/skills/stark-<fase>/references/ antes de actuar`.
+- Si un servidor externo no aparece, ejecuta `codex mcp list` en terminal y abre
+  `/mcp` dentro de Codex; reinicia después de agregar o autenticar un servidor.
+- Si Codex pide permiso inesperadamente, distingue si solicita autoridad técnica o
+  la aprobación de una fase. Consulta
+  [HERRAMIENTAS_CODEX.md](HERRAMIENTAS_CODEX.md#2-configuración-global-y-de-proyecto).
 - Si Codex salta a código, vuelve al gate actual y exige el artefacto de la fase.
 - Si requirements crece demasiado, divide el feature.
 - Si design contradice requirements, vuelve a requirements y revalida.

@@ -1,3 +1,10 @@
+---
+artifact: design
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Design Delta: [Nombre del feature]
 
 > Diseño de mantenimiento sobre `<nombre-sistema>`.
@@ -11,6 +18,8 @@
 - Módulo donde aterriza el feature
 - Naturaleza del cambio (nuevo módulo / extensión de existente / endpoint nuevo)
 - Tamaño estimado (archivos tocados, líneas aproximadas)]
+
+**Delivery strategy:** `vertical`
 
 ## 2. Architecture
 
@@ -120,6 +129,11 @@ sequenceDiagram
 [Errores nuevos del delta integrados con el catálogo de errores existente.
 Validación cliente + servidor (patrón heredado).
 Si el componente existente falla, el delta propaga sin alterar contrato existente.]
+
+### Security Scope
+
+[Decisiones de seguridad del delta y controles heredados que se preservan. Si no
+aplica, declarar por que con limites concretos.]
 
 ## 8. Testing Strategy (delta + regresión)
 

@@ -4,11 +4,12 @@ Esta carpeta contiene las piezas nativas de Codex que implementan stark-codex.
 
 ```text
 .codex/
-├── config.toml          # config de proyecto: aprobacion, sandbox, modelo
+├── config.toml          # aprobacion de herramientas y sandbox
 └── skills/              # un skill por fase + auxiliares
     ├── stark-init/
     ├── stark-requirements/
-    │   └── references/  # reglas canonicas verbatim (EARS, Kiro-strict, checklist)
+    │   ├── agents/openai.yaml # metadata nativa de interfaz
+    │   └── references/       # reglas canonicas (EARS, Kiro-strict, checklist)
     ├── stark-prototype/
     ├── stark-design/
     ├── stark-tasks/
@@ -21,9 +22,11 @@ Esta carpeta contiene las piezas nativas de Codex que implementan stark-codex.
 
 ## Skills
 
-Un **skill** es un directorio con un `SKILL.md` (frontmatter `name` + `description`)
-y, opcionalmente, `references/` (documentacion que el skill consulta). Codex los
-descubre solo en `.codex/skills/`.
+Un **skill** es un directorio con `SKILL.md` (frontmatter `name` + `description`),
+`agents/openai.yaml` para su interfaz y, opcionalmente, `references/`. Este
+template los conserva aqui para la version objetivo. Verifica descubrimiento con
+`/skills` y consulta `docs/documentacion/HERRAMIENTAS_CODEX.md` para compatibilidad
+de rutas.
 
 ### Como se invoca un skill
 
@@ -43,7 +46,7 @@ auto-validacion antes de cerrar.
 | `stark-requirements` | 2 | Levanta `requirements.md` (nuevo / reingenieria / mantenimiento) |
 | `stark-prototype` | 3 (opc.) | Mockup no funcional para validar UI |
 | `stark-design` | 4 | `design.md` completo o delta de mantenimiento |
-| `stark-tasks` | 5 | `tasks.md` por dependencia tecnica o por riesgo |
+| `stark-tasks` | 5 | `tasks.md` vertical por defecto o por riesgo en mantenimiento |
 | `stark-build` | 6 | Ejecuta una unidad de trabajo aprobada y la verifica |
 | `stark-review` | transversal | Revisa el diff actual contra los principios |
 | `stark-audit` | transversal | Audita el repo completo |
@@ -60,6 +63,6 @@ de fase indica cual reference leer segun el caso (`construccion.md`, `mantenimie
 
 ## config.toml
 
-`config.toml` es config nativa de Codex a nivel proyecto. Refuerza los gates a nivel
-motor (politica de aprobacion, sandbox) y sugiere modelo. Esta documentado linea por
-linea dentro del archivo. La constitucion del framework vive en `AGENTS.md` (raiz).
+`config.toml` es config nativa de Codex a nivel proyecto. Limita herramientas con
+politica de aprobacion y sandbox, sin fijar el modelo del desarrollador. Los gates
+semanticos viven en `AGENTS.md` y en el frontmatter persistido de las specs.

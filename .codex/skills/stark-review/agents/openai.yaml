@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Review"
+  short_description: "Revisa el diff actual con criterios STARK"
+  default_prompt: "Usa $stark-review para revisar los cambios pendientes."

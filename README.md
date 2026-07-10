@@ -54,15 +54,19 @@ El objetivo no es que Codex escriba mas codigo. Es que escriba el codigo correct
 5. **Seguridad por diseño**: validacion, permisos, errores, secretos y datos sensibles no se sacrifican.
 6. **Trazabilidad**: design rastrea a requirements; tasks rastrean a design/requirements; codigo viene de una task.
 7. **Una unidad por sesion**: por defecto una tarea; excepcionalmente un lote pequeno aprobado, verificable y de bajo riesgo.
+8. **Estado persistente**: cada spec guarda si esta en borrador o aprobada; una sesion nueva no depende de recordar el chat anterior.
 
 ## Quick Start
 
 Si eres nuevo, lee solo esto:
 
 1. Este `README.md`.
-2. [Quickstart](docs/documentacion/QUICKSTART.md).
-3. [Principios](docs/documentacion/PRINCIPIOS.md) cuando tengas duda de criterio.
-4. [Seguridad](docs/documentacion/SEGURIDAD.md) si el proyecto toca usuarios, datos, permisos o integraciones.
+2. [Índice de documentación](docs/documentacion/README.md).
+3. [Quickstart](docs/documentacion/QUICKSTART.md).
+4. [Herramientas de Codex](docs/documentacion/HERRAMIENTAS_CODEX.md) para entender
+   instrucciones globales, skills, configuración y MCP.
+5. [Principios](docs/documentacion/PRINCIPIOS.md) cuando tengas duda de criterio.
+6. [Seguridad](docs/documentacion/SEGURIDAD.md) si el proyecto toca usuarios, datos, permisos o integraciones.
 
 stark-codex cubre tres casos de uso:
 
@@ -88,7 +92,7 @@ Desde la raiz del repo de produccion:
 
 ```bash
 git clone --depth 1 https://github.com/GabrielaStark/stark-codex.git /tmp/stark-codex
-cp -r /tmp/stark-codex/AGENTS.md /tmp/stark-codex/.codex /tmp/stark-codex/templates .
+cp -r /tmp/stark-codex/AGENTS.md /tmp/stark-codex/.codex /tmp/stark-codex/templates /tmp/stark-codex/scripts .
 mkdir -p docs/documentacion docs/features docs/inputs docs/analysis
 cp /tmp/stark-codex/docs/documentacion/*.md docs/documentacion/
 cp /tmp/stark-codex/docs/features/README.md docs/features/
@@ -117,7 +121,12 @@ Antes de entregar el repo a un dev, confirma en ~2 minutos que Codex carga los s
    → invocacion implicita: Codex debe elegir stark-requirements por su description.
 ```
 
-Si los tres pasos responden bien, la instalacion esta lista. Si `/skills` no lista los skills, tu version de Codex usa otra ruta de descubrimiento: revisa que `.codex/skills/` este en la raiz del repo y reinicia Codex.
+Tambien puedes ejecutar `bash scripts/check-framework.sh` para validar la estructura
+del template, frontmatter y metadata de interfaz. Si los pasos responden bien, la
+instalacion esta lista. Si `/skills` no lista los skills, consulta la nota de
+compatibilidad en
+[Herramientas de Codex](docs/documentacion/HERRAMIENTAS_CODEX.md#3-skills); las rutas
+de creación cambiaron entre versiones.
 
 ## Cuando NO usarlo
 
@@ -125,9 +134,10 @@ No uses stark-codex para scripts desechables, experimentos de una tarde o cambio
 
 ## Como funciona en Codex
 
-stark-codex usa solo primitivas **nativas** de Codex: `AGENTS.md` (constitucion que
-Codex auto-carga), **skills** (`.codex/skills/`, una por fase) y `.codex/config.toml`
-(refuerzo de gates por motor). No hay comandos ni subagentes simulados.
+stark-codex usa superficies **nativas** de Codex: `AGENTS.md`, skills, metadata
+`agents/openai.yaml` y `.codex/config.toml`. El template conserva sus skills bajo
+`.codex/skills/` para la versión objetivo y verifica el descubrimiento real con
+`/skills`. No hay comandos personalizados ni subagentes simulados.
 
 Cada fase es un skill. Se invoca de dos formas:
 
@@ -169,9 +179,10 @@ El prototipo es una maqueta clickable no funcional. Sirve para validar flujo vis
 stark-codex/
 ├── AGENTS.md                 # constitucion (Codex la auto-carga)
 ├── .codex/
-│   ├── config.toml           # aprobacion, sandbox, modelo
+│   ├── config.toml           # aprobacion de herramientas y sandbox
 │   └── skills/               # un skill por fase + auxiliares
 │       └── stark-*/
+│           ├── agents/openai.yaml # metadata nativa de interfaz
 │           └── references/   # reglas canonicas (EARS, Kiro-strict, checklist)
 ├── docs/
 │   ├── inputs/
@@ -208,6 +219,11 @@ requirements -> prototipo opcional -> design -> tasks -> una unidad de trabajo p
 
 Cada fase requiere aprobacion humana antes de avanzar. En mantenimiento, el Regression Shield va antes de tocar codigo existente.
 
+`requirements.md`, `design.md` y `tasks.md` nacen con `status: draft` en su
+frontmatter. Cuando el humano aprueba explicitamente, Codex cambia ese artefacto a
+`status: approved` y registra quien/cuando. La fase siguiente verifica ese estado,
+por lo que el gate sobrevive a cambios de sesion.
+
 En build, la unidad normal es una tarea. Un lote pequeno solo es valido si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
 
 Una aprobacion debe ser explicita. Ejemplos:
@@ -220,6 +236,9 @@ Apruebo tasks. Ejecuta $stark-build tarea 1.
 
 ## Documentacion
 
+- [Empieza aquí](docs/documentacion/README.md)
+- [Herramientas de Codex](docs/documentacion/HERRAMIENTAS_CODEX.md)
+- [Arquitectura Codex](docs/documentacion/ARQUITECTURA_CODEX.md)
 - [Principios](docs/documentacion/PRINCIPIOS.md)
 - [Seguridad](docs/documentacion/SEGURIDAD.md)
 - [Quickstart](docs/documentacion/QUICKSTART.md)

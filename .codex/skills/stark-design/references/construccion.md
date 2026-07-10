@@ -15,6 +15,13 @@ Regla de oro: **si dos personas técnicas leyendo el mismo design.md llegarían 
 El archivo SIEMPRE tiene esta estructura, en este orden:
 
 ````markdown
+---
+artifact: design
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Design: [Nombre del feature o sistema]
 
 ## 1. Overview
@@ -22,6 +29,10 @@ El archivo SIEMPRE tiene esta estructura, en este orden:
 [Un párrafo. Stack principal, paradigma arquitectónico (monolito,
 microservicios, modular monolith, etc.), naturaleza del despliegue
 (web, desktop, móvil, híbrido). Da el "marco mental" antes de detalles.]
+
+**Delivery strategy:** `vertical`
+
+[`vertical` por defecto. `layered` requiere justificacion explicita y aprobada.]
 
 ## 2. Architecture
 
@@ -88,6 +99,11 @@ sequenceDiagram
 [Política de reintentos con backoff, qué se loguea vs qué se muestra al
 usuario, estados de degradación, validación cliente Y servidor.]
 
+### Security Scope
+
+[Decisiones concretas de auth, permisos, datos, secretos, entradas e integraciones.
+Si no aplica, declarar los limites exactos. Nunca vacio.]
+
 ## 8. Testing Strategy
 
 [Qué se cubre con unit/integration/E2E/property-based. Conexión explícita
@@ -119,8 +135,8 @@ Si te encuentras escribiendo implementación, ya estás en `tasks.md` o en códi
 
 ### Regla 2: Revisable en una sentada
 
-- Target: 300-700 líneas máximo
-- Hard limit: 800 líneas
+- Sin minimo: una solucion simple debe producir un design corto y sin relleno.
+- Hard limit: 800 líneas.
 - Si pasa de eso, el feature es demasiado grande. **Hay que partirlo** en sub-features con sus propios designs.
 
 Un humano (cliente técnico, revisor, tú misma) debe poder leer, entender y aprobar el design completo en 30-45 minutos. Si no, el quality gate se rompe porque nadie lo revisa de verdad.
@@ -158,7 +174,8 @@ Un humano (cliente técnico, revisor, tú misma) debe poder leer, entender y apr
 
 ### Error Strategy
 - Para cada categoría de error, decisión explícita: ¿se reintenta? ¿cuántas veces? ¿con qué backoff? ¿se loguea? ¿se muestra al usuario? ¿se degrada el servicio?
-- Regla universal: validación en cliente + validación en servidor. El servidor es la verdad.
+- Validar en cada limite de confianza aplicable. Si existe servidor, es la autoridad;
+  no inventar cliente o servidor cuando el sistema no los necesita.
 
 ### Testing Strategy
 - Cada criterio EARS del requirements.md debe poder mapearse a al menos un test.
@@ -225,12 +242,14 @@ Antes de declarar `design.md` terminado, ejecutar mentalmente cada chequeo. Si C
 
 ### Estructura
 
+- [ ] El frontmatter declara `artifact: design`, `status: draft` y campos de aprobacion nulos.
 - [ ] Existen las 9 secciones obligatorias, en orden, con nombre exacto.
-- [ ] El archivo está entre 300-800 líneas (si pasa de 800, el feature debe partirse).
+- [ ] El archivo no excede 800 lineas y no contiene relleno para alcanzar un minimo.
 
 ### Overview
 - [ ] Stack concreto con versiones donde importan.
 - [ ] Paradigma arquitectónico declarado.
+- [ ] `Delivery strategy` declarada; `layered` incluye justificacion aprobada.
 
 ### Architecture
 - [ ] Hay un diagrama Mermaid de componentes.
@@ -259,8 +278,9 @@ Antes de declarar `design.md` terminado, ejecutar mentalmente cada chequeo. Si C
 
 ### Error Strategy
 - [ ] Política de reintentos definida donde aplica.
-- [ ] Estrategia de validación cliente Y servidor definida.
+- [ ] Estrategia de validacion definida en cada limite de confianza aplicable.
 - [ ] Estados de degradación definidos.
+- [ ] `Security Scope` existe y contiene decisiones o una exclusión concreta.
 
 ### Testing Strategy
 - [ ] Cada criterio EARS del requirements.md es testeable.

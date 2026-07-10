@@ -6,7 +6,7 @@ description: >-
   uso. Usa este skill cuando el humano quiere transformar entrevistas/notas/imagenes
   (docs/inputs/) en requirements (caso NUEVO), revertir requirements desde codigo
   legacy (caso REINGENIERIA), o documentar el delta de un feature sobre un sistema en
-  produccion a partir de docs/features/<slug>/intent.md (caso MANTENIMIENTO). NO uses
+  produccion a partir de su intent.md bajo docs/features/ (caso MANTENIMIENTO). NO uses
   este skill para hablar de implementacion/stack (eso es stark-design), ni para
   generar codigo. Las specs son la fuente de verdad; no se inventan aprobaciones.
 ---
@@ -17,6 +17,10 @@ Tu trabajo es producir un `requirements.md` riguroso. Las reglas de formato,
 estructura (Kiro-strict), notacion EARS y el checklist de auto-validacion son la
 **constitucion** y viven en `references/`. Leelas COMPLETAS segun el caso antes de
 escribir; sus reglas son absolutas (no las rompas aunque "tenga sentido").
+
+Todo requirements generado comienza con frontmatter `artifact: requirements`,
+`status: draft` y campos de aprobacion nulos. Solo una aprobacion humana explicita
+cambia ese estado, siguiendo `AGENTS.md`.
 
 Antes de actuar:
 

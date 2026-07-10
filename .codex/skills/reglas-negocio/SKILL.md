@@ -1,8 +1,6 @@
 ---
 name: reglas-negocio
-description: "Extrae y documenta las reglas de negocio de un proyecto existente: roles, permisos, flujos de estados, validaciones y mapa funcional. Genera docs/REGLAS_DE_NEGOCIO.md."
-metadata:
-  short-description: Extraer reglas de negocio
+description: "Extrae y documenta las reglas de negocio de un proyecto existente: roles, permisos, flujos de estados, validaciones y mapa funcional. Genera docs/REGLAS_DE_NEGOCIO.md. Usa este skill al preparar mantenimiento cuando las reglas actuales solo viven en el codigo."
 ---
 
 # Reglas de Negocio — Protocolo de Extracción

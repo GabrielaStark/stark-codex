@@ -1,3 +1,10 @@
+---
+artifact: design
+status: draft
+approved_by: null
+approved_at: null
+---
+
 <!--
 TEMPLATE: design.md
 Framework: stark-codex
@@ -8,7 +15,7 @@ Reglas absolutas:
 - Errores tipados como enum, nunca strings libres
 - ADRs SIEMPRE con consecuencias negativas
 - Tabla de Traceability es obligatoria, no opcional
-- Total entre 300-800 líneas; si excede 800, partir el feature
+- Tan corto como permita decidir sin ambiguedad; si excede 800 lineas, partir el feature
 
 Antes de cerrar este archivo, ejecutar el checklist de auto-validación
 definido en .codex/skills/stark-design/references/construccion.md
@@ -22,14 +29,18 @@ definido en .codex/skills/stark-design/references/construccion.md
 Un párrafo (5-8 líneas). Stack concreto con versiones, paradigma arquitectónico,
 naturaleza del despliegue. Da el marco mental antes de detalles.
 
-Ejemplo:
-Sistema desktop offline-first construido con Electron 28 + React 18 + TypeScript 5.
-Persistencia local en SQLite 3.45+ con WAL mode. Arquitectura: modular monolith
-con capas claras (UI / API interna / Servicios / Repositorios / DB). Despliegue:
-binario firmado para macOS y Windows. Sin servidor backend en v1.
+No copies un stack de ejemplo: registra solo tecnologias justificadas por requirements,
+constraints del repo o capacidades de plataforma ya elegidas.
 -->
 
 [Resumen técnico ejecutivo.]
+
+**Delivery strategy:** `vertical`
+
+<!--
+`vertical` es el default. Usar `layered` solo con justificacion explicita y
+aprobacion humana; esta decision gobierna la estructura de tasks.md.
+-->
 
 ## 2. Architecture
 
@@ -37,10 +48,8 @@ binario firmado para macOS y Windows. Sin servidor backend en v1.
 
 ```mermaid
 graph TB
-    UI[UI Layer<br/>React + Tailwind] --> API[API Layer<br/>IPC handlers]
-    API --> SVC[Service Layer<br/>Business Logic]
-    SVC --> REPO[Repository Layer<br/>Data Access]
-    REPO --> DB[(SQLite)]
+    ENTRY[Entrada] --> CORE[Capacidad principal]
+    CORE --> PLATFORM[Plataforma o dependencia existente]
 ```
 
 ### Responsabilidades
@@ -50,10 +59,9 @@ Cada componente: responsabilidad principal Y qué NO hace.
 El "qué no hace" evita acoplamientos que el LLM crearía por default.
 -->
 
-- **UI Layer**: renderizado de pantallas, captura de input, validación visual. NO contiene lógica de negocio. NO accede directo a la BD.
-- **API Layer**: contratos entre UI y servicios. NO contiene lógica de negocio, NO formatea presentación.
-- **Service Layer**: lógica de negocio, orquestación, reglas. NO conoce detalles de UI, NO escribe SQL directo.
-- **Repository Layer**: acceso a datos, queries, mappers. NO contiene lógica de negocio.
+- **[Componente]**: [responsabilidad necesaria]. NO [responsabilidad fuera de scope].
+
+<!-- No agregues capas que no aparezcan justificadas en el overview o los ADRs. -->
 
 ## 3. Data Model
 
@@ -173,20 +181,22 @@ Validación: cliente Y servidor. El servidor es la verdad.
 
 ### Política de errores
 
-- **Errores de validación de input**: bloquear acción, mostrar campo afectado con error tipado. No reintentar.
-- **Errores de acceso a BD**: 3 reintentos con backoff exponencial (100ms, 400ms, 1.6s). Si fallan, mostrar "DB_UNAVAILABLE" y permitir guardar localmente.
-- **Errores no recuperables**: loguear con stack trace, mostrar "INTERNAL_ERROR" al usuario, no exponer detalles técnicos.
+- **[Categoria de error]**: [codigo tipado, visibilidad, logging y retry si aplica].
+- **[Fallo no recuperable]**: [respuesta segura y estado resultante].
 
 ### Estados de degradación
 
-- **Sin conexión**: [comportamiento]
-- **BD locked**: [comportamiento]
-- **Disco lleno**: [comportamiento]
+- **[Dependencia no disponible]**: [comportamiento].
 
 ### Validación
 
-- **Cliente**: validación inmediata de tipo y formato. Bloquea submit si falla.
-- **Servidor/Servicio**: revalidación completa antes de persistir. Servidor es la verdad.
+- **Entrada**: [validacion en cada limite de confianza aplicable].
+- **Autoridad**: [componente que decide; el servidor es la verdad cuando existe].
+
+### Security Scope
+
+[Decisiones concretas sobre autenticacion, autorizacion, datos, secretos, entradas e
+integraciones. Si no aplica, declarar los limites exactos. No dejar vacio.]
 
 ## 8. Testing Strategy
 
@@ -196,9 +206,9 @@ Niveles claros: unit / integration / E2E. Conexión criterio EARS ↔ test.
 
 ### Cobertura
 
-- **Unit tests**: lógica pura en Service Layer y validadores. Target: >80% coverage en esos módulos.
-- **Integration tests**: Repository Layer contra BD real (test fixtures). Service Layer con repos mockeados.
-- **E2E tests**: flujos críticos completos vía Playwright. Mínimo: flujos referenciados en sección 6.
+- **Unit tests**: [reglas puras que merecen aislamiento].
+- **Integration tests**: [fronteras reales cuya integracion debe comprobarse].
+- **E2E tests**: [solo flujos criticos que requieren recorrido completo].
 
 ### Property-based testing
 

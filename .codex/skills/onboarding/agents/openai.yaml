@@ -1,0 +1,4 @@
+interface:
+  display_name: "Onboarding de proyecto"
+  short_description: "Reconoce un repositorio heredado completo"
+  default_prompt: "Usa $onboarding para documentar el estado tecnico de este repositorio."

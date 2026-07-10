@@ -13,6 +13,13 @@ Regla de oro: **si otro desarrollador (humano o agente) que no estuvo en el leva
 El archivo SIEMPRE tiene esta estructura, en este orden:
 
 ```markdown
+---
+artifact: requirements
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Requirements: [Nombre del feature o sistema]
 
 ## Introduction
@@ -46,6 +53,11 @@ quién lo usa. Máximo 5-7 líneas. Cero implementación, cero arquitectura.]
 
 [Solo si aplica: performance, seguridad, accesibilidad, compatibilidad.
 También en formato EARS.]
+
+## Security Scope
+
+[Auth, permisos, datos sensibles, entradas externas e integraciones aplicables.
+Si no aplica, una linea concreta que declare los limites. Nunca vacio.]
 
 ## Out of Scope
 
@@ -222,8 +234,10 @@ Antes de declarar `requirements.md` terminado, ejecutar mentalmente cada uno de 
 
 ### Estructura
 
+- [ ] El frontmatter declara `artifact: requirements`, `status: draft` y campos de aprobacion nulos
 - [ ] Existe sección `## Introduction` con párrafo descriptivo (no implementación)
 - [ ] Existe sección `## Requirements` con al menos un `### Requirement N`
+- [ ] Existe sección `## Security Scope` y no esta vacia
 - [ ] Existe sección `## Out of Scope` (puede estar vacía si aplica, pero la sección está)
 - [ ] Numeración secuencial sin huecos (`Requirement 1, 2, 3...`)
 

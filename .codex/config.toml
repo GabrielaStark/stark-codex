@@ -10,9 +10,8 @@
 #
 # POR QUE EXISTE EN EL TEMPLATE
 # stark-codex se basa en gates humanos (specs antes que codigo, aprobacion por
-# fase). Este archivo refuerza ese principio a nivel MOTOR, no solo por disciplina
-# del modelo: hace que Codex pida confirmacion antes de ejecutar acciones con
-# efecto y acota lo que puede tocar sin permiso.
+# fase). Este archivo acota herramientas y escrituras. Los gates entre fases viven
+# en AGENTS.md y en el estado persistido de cada spec.
 #
 # COMO AJUSTARLO
 # Son defaults conservadores pensados para trabajo guiado por specs. Si tu flujo
@@ -20,17 +19,17 @@
 # sobreescribelos con un perfil / flags de CLI. Reinicia Codex tras editar.
 # -----------------------------------------------------------------------------
 
-# Modelo sugerido del template. Cambialo al que uses; si lo quitas, Codex toma el
-# de tu ~/.codex/config.toml.
-model = "gpt-5.5"
+# El template no fija modelo: Codex usa el configurado por el desarrollador, perfil
+# o CLI. Para fijarlo en un proyecto concreto, descomenta y usa uno disponible:
+# model = "modelo-del-proyecto"
 
 # Esfuerzo de razonamiento por defecto. "medium" equilibra costo y profundidad
 # para fases de spec; sube a "high" en design/arquitectura complejos.
 model_reasoning_effort = "medium"
 
 # Politica de aprobacion. "on-request" = Codex pide confirmacion cuando una accion
-# lo amerita (ejecutar comandos con efecto, escrituras sensibles). Es el refuerzo
-# del gate humano de stark-codex en la fase de build.
+# lo amerita (ejecutar comandos con efecto, escrituras sensibles). No sustituye la
+# aprobacion explicita de requirements, prototype, design o tasks.
 #   Alternativas nativas: "untrusted" (mas estricto), "on-failure", "never".
 approval_policy = "on-request"
 

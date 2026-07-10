@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Design"
+  short_description: "Convierte requirements aprobados en design"
+  default_prompt: "Usa $stark-design para producir el design desde requirements aprobados."

@@ -14,20 +14,23 @@ agentes:
 
 1. **AGENTS.md (este archivo)** — Codex lo carga solo. Aqui viven las reglas
    transversales y los gates.
-2. **Skills** — cada fase del pipeline es un skill nativo en
-   `.codex/skills/<nombre>/SKILL.md`. Codex los descubre solo y los invoca de tres
-   formas: explicita con `$stark-requirements` (o `/skills`), o **implicita** cuando
-   la tarea del humano coincide con el `description` del skill. Las reglas canonicas
-   de cada fase (formato EARS, Kiro-strict, checklists) viven verbatim en el
-   `references/` de su skill.
-3. **`.codex/config.toml`** — config de proyecto que refuerza los gates a nivel
-   motor (politica de aprobacion, sandbox, modelo).
+2. **Skills** — cada fase del pipeline es un skill. Este template los conserva en
+   `.codex/skills/<nombre>/SKILL.md`, ruta descubierta por la version objetivo; como
+   las rutas de creacion evolucionan entre versiones, `/skills` confirma el
+   descubrimiento real. Se invocan explicitamente con `$stark-requirements` o de
+   forma implicita cuando la tarea coincide con el `description`. Las reglas
+   canonicas viven en el `references/` de su skill.
+3. **`.codex/config.toml`** — config nativa de proyecto para seguridad operativa
+   (politica de aprobacion de herramientas y sandbox). Los gates entre specs son
+   semanticos: los gobiernan este archivo y el estado persistido de cada artefacto.
+4. **`agents/openai.yaml`** — metadata nativa de interfaz para que cada skill tenga
+   nombre, descripcion corta y prompt inicial claros en las superficies de Codex.
 
-No existen "comandos `/stark-*`" ni "subagentes": en versiones previas eran
-convenciones que dependian de que el modelo leyera archivos. Ahora son skills
-nativos. Si escribes `/stark-requirements` y tu version de Codex no lo resuelve como
-skill, usa `$stark-requirements` o describe la tarea ("levanta los requirements del
-feature X") y Codex elegira el skill por su `description`.
+stark-codex no requiere comandos personalizados ni simula subagentes. En versiones
+previas eran convenciones que dependian de que el modelo leyera archivos; ahora cada
+fase es un skill nativo. Si escribes `/stark-requirements` y tu version de Codex no
+lo resuelve como skill, usa `$stark-requirements` o describe la tarea ("levanta los
+requirements del feature X") y Codex elegira el skill por su `description`.
 
 ## Principios no negociables
 
@@ -44,6 +47,9 @@ feature X") y Codex elegira el skill por su `description`.
   no es codigo final.
 - Cuando empieza el codigo, se ejecuta una unidad de trabajo aprobada por sesion, con
   verificacion y reporte.
+- En construccion, `tasks.md` se organiza por rebanadas verticales verificables por
+  defecto. Solo usa capas si `design.md` declara `delivery_strategy: layered` y el
+  humano aprobo esa decision.
 
 ## Regla central
 
@@ -99,6 +105,9 @@ Antes del primer feature de un sistema en produccion:
 - No inventar aprobaciones humanas.
 - Escribir artefactos al disco, no solo en chat.
 - Si una fase exige confirmacion, pedirla antes de continuar.
+- Al recibir una aprobacion explicita, actualizar el frontmatter del artefacto
+  aprobado (`status`, `approved_by`, `approved_at`) antes de iniciar otra fase. No
+  cambiar esos campos por inferencia ni por la mera existencia del archivo.
 - Si una tarea falla por falta de informacion, detenerse y preguntar.
 - La unidad de trabajo por defecto es una tarea. Solo se permite un lote pequeno si
   el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y
@@ -124,3 +133,25 @@ Antes del primer feature de un sistema en produccion:
 Una aprobacion debe ser **explicita** ("Apruebo requirements", "Apruebo el design").
 Que un archivo exista no significa que este aprobado. Si la aprobacion es ambigua,
 pedir confirmacion.
+
+Los artefactos `requirements.md`, `design.md` y `tasks.md` persisten el gate con este
+frontmatter:
+
+```yaml
+---
+artifact: requirements # requirements | design | tasks
+status: draft           # draft | approved
+approved_by: null
+approved_at: null       # ISO 8601
+---
+```
+
+Codex crea el artefacto como `draft`. Tras una frase explicita de aprobacion, cambia
+solo ese artefacto a `approved`, registra como `approved_by` el nombre indicado por
+el humano (o `human` si no lo indica) y usa la fecha/hora actual en `approved_at`.
+Una fase posterior verifica `status: approved`. Para artefactos antiguos sin
+frontmatter, debe pedir aprobacion explicita y persistirla antes de continuar.
+
+Si se uso prototipo, su gate se persiste en el `validation-log-vN.md` mas reciente:
+`Status: APROBADO`, `Aprobado por` y `Aprobado en`. Codex solo actualiza esos
+campos tras una aprobacion explicita del humano.

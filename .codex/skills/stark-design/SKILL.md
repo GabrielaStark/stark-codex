@@ -4,7 +4,7 @@ description: >-
   Fase 4 de stark-codex. Produce design.md a partir de un requirements.md APROBADO,
   enrutando por caso. Caso CONSTRUCCION (nuevo/reingenieria): design completo
   (docs/design.md) con 9 secciones, cero codigo de implementacion y tabla de
-  trazabilidad. Caso MANTENIMIENTO: design del delta (docs/features/<slug>/design.md)
+  trazabilidad. Caso MANTENIMIENTO: design del delta bajo docs/features/
   sobre una arquitectura heredada e inmutable, con tabla invariantes→tests. Usa este
   skill solo cuando el requirements del caso este aprobado por el humano. NO lo uses
   antes de esa aprobacion, ni para escribir codigo, ni (en mantenimiento) para
@@ -25,10 +25,9 @@ Antes de actuar:
 
 ## Precondicion obligatoria
 
-El requirements correspondiente debe estar **aprobado** por el humano. Verifica que
-exista (`rg --files`); si no estas seguro de la aprobacion, pregunta:
-"¿confirmas que el requirements esta validado y aprobado? Si no, detengo." Saltarse
-esto = construir sobre arena.
+El requirements correspondiente debe existir y tener `status: approved` en su
+frontmatter. Si falta el estado o sigue en `draft`, solicita aprobacion explicita y
+detente. Si el humano lo aprueba, persiste primero el gate segun `AGENTS.md`.
 
 ## Detecta el caso
 
@@ -44,8 +43,9 @@ Antes de aceptar cualquier solucion, aplica la escalera anti-sobre-ingenieria:
 1. ¿Debe existir? 2. ¿Se puede eliminar? 3. ¿Lo resuelve la libreria estandar?
 4. ¿Lo resuelve la plataforma? 5. ¿Se puede hacer con menos piezas?
 
-Deja explicito el campo `delivery_strategy` del overview (`vertical` por defecto o
-`layered`): gobierna `stark-tasks`.
+Deja explicito el campo `delivery_strategy` del overview: `vertical` por defecto;
+`layered` solo con justificacion y aprobacion humana. Este campo gobierna
+`stark-tasks`.
 
 ---
 
@@ -69,10 +69,12 @@ informativa de UX validada; el stack del prototipo NO se hereda).
 4. **Validacion de trazabilidad**: la tabla cubre TODOS los criterios EARS; cada uno
    con componente que lo implementa y test que lo valida. Sin componente = falta
    diseno; componente fuera de la tabla = sobra o falta requirement.
-5. **Auto-validacion**: checklist completo de `references/construccion.md` (300-800
-   lineas; cero funciones completas de codigo; cada ADR con consecuencias negativas;
+5. **Auto-validacion**: checklist completo de `references/construccion.md` (sin
+   minimo ni relleno, maximo 800 lineas; cero funciones completas de codigo; cada ADR con consecuencias negativas;
    tabla de trazabilidad completa).
-6. **Cierre**: solo con aprobacion explicita. Siguiente paso: `stark-tasks`.
+6. **Cierre**: crea el output con `artifact: design`, `status: draft` y campos de
+   aprobacion nulos. Solo una aprobacion explicita cambia ese estado. Siguiente paso:
+   `stark-tasks`.
 
 ---
 
@@ -103,8 +105,9 @@ Inputs: `docs/features/<slug>/requirements.md` (aprobado), codigo de produccion,
 5. **Validacion de no-invasion**: ningun componente del design fuera de la Surface of
    Contact (si aparece, vuelve al humano: ampliar Surface via valvula de retorno, o
    quitarlo del design). Cada fila riesgo medio/alto tratada en Coexistencia.
-6. **Auto-validacion**: checklist de `references/mantenimiento.md` (200-600 lineas;
-   cero codigo; tabla invariantes→tests; trazabilidad doble criterios+invariantes).
+6. **Auto-validacion**: checklist de `references/mantenimiento.md` (sin minimo ni
+   relleno, maximo 600 lineas; cero codigo; tabla invariantes→tests; trazabilidad
+   doble criterios+invariantes).
 7. **Cierre**: con aprobacion explicita. Siguiente paso: `stark-tasks <slug>`.
 
 ## Anti-patrones (ambos casos)

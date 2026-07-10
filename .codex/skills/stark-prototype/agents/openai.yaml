@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Prototype"
+  short_description: "Crea un mockup para validar UI y flujo"
+  default_prompt: "Usa $stark-prototype para crear un mockup desde requirements aprobados."

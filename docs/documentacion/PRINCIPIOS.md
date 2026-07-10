@@ -24,6 +24,10 @@ Cada fase se aprueba antes de pasar a la siguiente. Codex no inventa aprobacione
 
 Un gate requiere una frase explicita del humano, por ejemplo: `Apruebo requirements`.
 
+La aprobacion se persiste en el frontmatter del artefacto con `status: approved`,
+`approved_by` y `approved_at`. Codex solo escribe esos campos despues de una frase
+explicita. Un archivo sin estado o con `status: draft` no cruza el gate.
+
 ## 3. No sobre-ingenieria
 
 Antes de construir, se elige el camino mas simple que cumpla el requerimiento:
@@ -46,7 +50,16 @@ Cada decision de `design.md` debe rastrearse a requirements. Cada tarea debe ind
 
 ## 6. Codex como ejecutor disciplinado
 
-stark-codex usa primitivas nativas de Codex: `AGENTS.md` (constitucion auto-cargada) y skills en `.codex/skills/<skill>/SKILL.md` (uno por fase). Codex elige el skill por su `description` o por invocacion explicita (`$stark-<fase>`), lee su `references/` y ejecuta el workflow. No hay subagentes ni comandos simulados.
+stark-codex usa instrucciones de proyecto, skills y configuración nativa de Codex.
+Codex elige el skill por su `description` o por invocación explícita
+(`$stark-<fase>`), lee la reference del caso y ejecuta el workflow.
+
+El pipeline no depende de representar cada fase como un subagente. Codex puede usar
+subagentes para exploración independiente cuando estén disponibles, pero no para
+saltarse gates, ampliar scope o convertir una unidad de build en varios escritores.
+
+Las rutas y capas concretas se explican en
+[ARQUITECTURA_CODEX.md](ARQUITECTURA_CODEX.md).
 
 ## 7. Una unidad de trabajo por sesion
 
@@ -81,3 +94,7 @@ El prototipo tambien tiene gate humano: si se uso, debe aprobarse antes de `desi
 `tasks.md` debe favorecer funcionalidades demostrables. Una buena tarea deja algo verificable: pantalla visible, flujo ejecutable, endpoint probado, regla de negocio protegida o regresion blindada.
 
 Evitar tareas puramente por capas cuando impiden ver progreso funcional. El usuario debe poder revisar incrementos reales conforme se implementan.
+
+La estrategia por defecto es `vertical`: walking skeleton y luego capacidades
+observables. `layered` es una excepcion que debe quedar justificada en design y
+aprobada por el humano.

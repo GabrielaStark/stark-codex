@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Build"
+  short_description: "Ejecuta una tarea aprobada y la verifica"
+  default_prompt: "Usa $stark-build para ejecutar la siguiente tarea aprobada."

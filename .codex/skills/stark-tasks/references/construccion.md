@@ -13,7 +13,9 @@ Es la **descomposición ejecutable** del `design.md` en unidades atómicas que e
 
 **SÍ** es una secuencia ordenada de tareas pequeñas, autocontenidas, verificables, atadas a criterios EARS del requirements.md.
 
-**Diferencia con backlog ágil**: backlog prioriza por valor de negocio y se ejecuta en sprints. Tasks.md prioriza por **dependencias técnicas y orden de construcción**, y se ejecuta linealmente.
+**Diferencia con backlog agil**: `tasks.md` no administra fechas ni prioridad
+comercial. Ordena una secuencia ejecutable por dependencias, pero agrupa el trabajo
+en **rebanadas verticales verificables** para entregar comportamiento observable.
 
 ## 2. Anatomía obligatoria de una tarea
 
@@ -85,18 +87,16 @@ Cada tarea en `tasks.md` SIEMPRE tiene esta estructura:
 - Por defecto, una unidad de trabajo es una tarea.
 - Un lote pequeno solo se permite si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
 
-### Regla 2: Orden por dependencias técnicas, NO por valor
+### Regla 2: Rebanadas verticales por defecto
 
-- Primero lo que otras tareas necesitan, no lo más importante para el cliente.
-- Secuencia canónica de capas:
-  1. Setup y configuración (estructura, dependencias, configs)
-  2. Modelo de datos (schemas, migraciones, tipos)
-  3. Capa de acceso a datos (repositorios, queries)
-  4. Lógica de negocio (servicios, casos de uso)
-  5. Capa de API o interfaz (endpoints, handlers)
-  6. UI / cliente
-  7. Tests E2E integradores
-  8. Documentación de uso
+- Empieza con un walking skeleton: el recorrido ejecutable mas pequeno que cruza
+  las piezas necesarias y produce una salida observable.
+- Despues ordena capacidades por sus dependencias reales. Cada rebanada puede tocar
+  datos, logica, interfaz y UI si eso es lo minimo para demostrar el criterio EARS.
+- No crees infraestructura anticipada para rebanadas futuras.
+- El orden por capas solo es valido si `design.md` declara
+  `delivery_strategy: layered`, explica por que una rebanada vertical no es viable y
+  esa decision fue aprobada por el humano.
 
 ### Regla 3: Criterio explícito de "hecho" en cada tarea
 
@@ -132,39 +132,41 @@ Tests como sub-paso son lo primero que Codex recorta cuando va apurado. Como tar
 ## 4. Estructura del archivo
 
 ```markdown
+---
+artifact: tasks
+status: draft
+approved_by: null
+approved_at: null
+delivery_strategy: vertical
+---
+
 # Tasks: [Nombre del feature o sistema]
 
-## Setup
+## Walking Skeleton
 
 - [ ] 1. [Configuración inicial del proyecto]
   - ...
   - _Requirements: -_
 
-## Data Model
+## Slice 1: [capacidad observable]
 
-- [ ] 2. [Crear schema y migración de ...]
+- [ ] 2. Implementar [recorrido minimo de la capacidad]
   - ...
+  - Criterio de hecho: [resultado observable]
   - _Requirements: X.Y_
 
-## Data Access Layer
+- [ ] 3. Probar [recorrido de la capacidad]
+  - ...
+  - Criterio de hecho: [pruebas enfocadas pasan]
+  - _Requirements: X.Y_
+
+## Slice N: [siguiente capacidad observable]
 
 - [ ] N. ...
 
-## Business Logic
+## System Validation
 
-- [ ] N. ...
-
-## API / Interface
-
-- [ ] N. ...
-
-## UI / Client
-
-- [ ] N. ...
-
-## Integration Tests (E2E)
-
-- [ ] N. Tests E2E del flujo completo "[nombre]"
+- [ ] N. Validar los flujos completos aprobados
   - ...
   - _Requirements: X.Y, X.Z, ..._
 
@@ -173,7 +175,12 @@ Tests como sub-paso son lo primero que Codex recorta cuando va apurado. Como tar
 - [ ] N. ...
 ```
 
-Los headers de sección son **por capa arquitectónica**, no por feature. Esto refuerza el orden de dependencias.
+Los headers son por capacidad observable. Dentro de cada rebanada, las tareas
+respetan dependencias tecnicas y mantienen tests como unidades independientes.
+
+Si el design aprobado exige `delivery_strategy: layered`, se permite la estructura
+Setup → Data Model → Data Access → Business Logic → API → UI → E2E → Docs. No uses
+esta variante por costumbre.
 
 ## 5. Patrones útiles
 
@@ -205,7 +212,7 @@ Cuando una tarea futura va a tocar código existente que está sucio:
 
 ### Tareas de validación intermedia
 
-Cada 4-5 tareas de implementación, una tarea explícita:
+Al cerrar una rebanada de varias tareas o antes de una integracion riesgosa:
 
 ```markdown
 - [ ] N. Validar integración tareas 1-5
@@ -255,7 +262,10 @@ Una unidad de trabajo = una sesión = una revisión humana. Sin atajos. La unida
 
 - ❌ **Tareas demasiado grandes**: Codex "completa" pero pierde contexto a la mitad.
 - ❌ **Tests como sub-pasos**: se recortan bajo presión.
-- ❌ **Orden por valor en vez de dependencias**: UI antes que la lógica que la UI consume → bloqueo.
+- ❌ **Capas por costumbre**: construir toda la persistencia antes de demostrar una
+  capacidad produce inventario y decisiones especulativas.
+- ❌ **Dependencias ignoradas**: una rebanada no autoriza ordenar tareas de forma que
+  una consuma piezas que todavia no existen.
 - ❌ **Tareas sin footer de trazabilidad**: no se puede auditar el cierre del feature.
 - ❌ **Verbos vagos**: "Trabajar en X", "Hacer Y" → alcance abierto, completitud subjetiva.
 - ❌ **Tareas redundantes "por completitud"**: Codex las mete y el humano no las poda. Resultado: pierdes horas en lo que no aporta.
@@ -265,7 +275,10 @@ Una unidad de trabajo = una sesión = una revisión humana. Sin atajos. La unida
 
 ### Estructura
 
-- [ ] El archivo está organizado por capas arquitectónicas (Setup, Data Model, Data Access, Business Logic, API, UI, E2E, Docs).
+- [ ] El frontmatter declara `artifact: tasks`, `status: draft` y la estrategia.
+- [ ] Con estrategia `vertical`, el archivo esta organizado por walking skeleton y
+  rebanadas observables.
+- [ ] Con estrategia `layered`, el design aprobado contiene la justificacion.
 - [ ] Numeración secuencial sin huecos.
 
 ### Por cada tarea
@@ -279,7 +292,7 @@ Una unidad de trabajo = una sesión = una revisión humana. Sin atajos. La unida
 
 ### Orden y cobertura
 
-- [ ] El orden respeta dependencias técnicas (datos → lógica → API → UI).
+- [ ] El orden respeta dependencias tecnicas dentro y entre rebanadas.
 - [ ] Cada criterio EARS del requirements.md aparece referenciado en al menos una tarea.
 - [ ] No hay criterios EARS huérfanos (sin tarea que los implemente).
 - [ ] No hay tareas sin justificación en design.md o requirements.md.
@@ -287,7 +300,8 @@ Una unidad de trabajo = una sesión = una revisión humana. Sin atajos. La unida
 ### Tests
 
 - [ ] Hay tareas de tests INDEPENDIENTES, no como sub-pasos.
-- [ ] Hay al menos una tarea de tests E2E al final que cubre el flujo integrador.
+- [ ] Cada rebanada tiene una tarea de pruebas independiente.
+- [ ] Hay validacion de sistema para los flujos que realmente cruzan componentes.
 
 ### Disciplina
 

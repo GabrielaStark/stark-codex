@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reglas de negocio"
+  short_description: "Extrae reglas funcionales desde el codigo"
+  default_prompt: "Usa $reglas-negocio para documentar las reglas funcionales existentes."

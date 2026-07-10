@@ -6,7 +6,7 @@ description: >-
   hay un requirements.md APROBADO, el proyecto/feature tiene UI relevante, y el
   humano quiere validar pantallas y flujo visual. Soporta modo construccion
   (docs/requirements.md → docs/prototype/) y modo mantenimiento
-  (docs/features/<slug>/requirements.md → docs/features/<slug>/prototype/). NO uses
+  (requirements y prototype bajo docs/features/). NO uses
   este skill si no hay requirements aprobado, si el sistema es backend puro / CLI /
   libreria sin interfaz, ni para escribir codigo de produccion: el prototipo es
   throwaway.
@@ -37,8 +37,8 @@ Antes de actuar:
 - **Mantenimiento**: input `docs/features/<slug>/requirements.md` aprobado → output
   `docs/features/<slug>/prototype/`. Valvula de retorno: `stark-requirements
   <slug>` (caso mantenimiento).
-- **Standalone**: si el prototipo es el encargo principal, consolida un requirements
-  ligero antes de generar la maqueta.
+- **Standalone**: si el prototipo es el encargo principal, produce primero un
+  requirements formal con `stark-requirements` y exige su aprobacion.
 
 ## Precondicion obligatoria
 
@@ -46,9 +46,9 @@ No arranques sin requirements aprobado.
 
 1. Si el humano menciona un feature o un path bajo `docs/features/<slug>/`, opera en
    modo mantenimiento; si no, en modo construccion.
-2. Verifica que exista el requirements correspondiente.
-3. Si existe pero no esta claramente aprobado, pregunta: "¿confirmas que este
-   requirements esta aprobado para prototipo?"
+2. Verifica que exista el requirements correspondiente y tenga `status: approved`.
+3. Si falta el estado o sigue en `draft`, solicita aprobacion explicita y detente;
+   si el humano aprueba, persiste primero el gate segun `AGENTS.md`.
 4. Verifica que hay UI relevante. Si es backend puro, CLI o libreria sin interfaz,
    recomienda saltar el prototipo.
 
@@ -86,4 +86,5 @@ Sigue el workflow completo de `references/reglas.md`. En resumen:
 ## Gate humano
 
 El prototipo debe aprobarse antes de `stark-design`. No avances sin aprobacion
-explicita.
+explicita. Al recibirla, persiste `Status: APROBADO`, `Aprobado por` y
+`Aprobado en` en el validation log mas reciente antes de cerrar.

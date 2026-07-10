@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Audit"
+  short_description: "Audita el repositorio completo con STARK"
+  default_prompt: "Usa $stark-audit para auditar este repositorio completo."

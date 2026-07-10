@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Tasks"
+  short_description: "Descompone design aprobado en tareas pequenas"
+  default_prompt: "Usa $stark-tasks para crear tareas desde el design aprobado."

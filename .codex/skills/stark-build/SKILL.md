@@ -1,8 +1,8 @@
 ---
 name: stark-build
 description: >-
-  Fase 6 de stark-codex. Ejecuta UNA unidad de trabajo aprobada de tasks.md (o
-  docs/features/<slug>/tasks.md) con verificacion y reporte. Usa este skill cuando
+  Fase 6 de stark-codex. Ejecuta UNA unidad de trabajo aprobada de tasks.md (o el
+  tasks.md de un feature bajo docs/features/) con verificacion y reporte. Usa este skill cuando
   ya existe un tasks.md APROBADO y el humano pide implementar, construir, ejecutar
   una tarea o avanzar el build. La unidad por defecto es una tarea; un lote pequeno
   solo si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y
@@ -40,6 +40,9 @@ critica.
 - **Construccion**: `docs/requirements.md`, `docs/design.md`, `docs/tasks.md`.
 - **Mantenimiento**: `docs/features/<slug>/{requirements,design,tasks}.md` y, si
   existen, `docs/CODEX.md`, `docs/BIG_PICTURE.md`, `docs/REGLAS_DE_NEGOCIO.md`.
+
+Antes de ejecutar, verifica que el `tasks.md` elegido tenga `status: approved` en su
+frontmatter. Si falta o sigue en `draft`, detente y solicita aprobacion explicita.
 
 ## Workflow obligatorio
 

@@ -17,6 +17,13 @@ Regla de oro: **si el design propone cambios en componentes NO listados en la Su
 El archivo SIEMPRE tiene esta estructura, en este orden. Es **paralela** a `stark-design` para mantener la curva de aprendizaje, pero el contenido de cada sección está acotado al delta.
 
 ````markdown
+---
+artifact: design
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Design Delta: [Nombre del feature]
 
 > Diseño de mantenimiento sobre `<nombre-sistema>`. Este documento describe el **delta**. La arquitectura existente se considera inmutable y se referencia, no se rediseña.
@@ -26,6 +33,8 @@ El archivo SIEMPRE tiene esta estructura, en este orden. Es **paralela** a `star
 [Un párrafo. Stack heredado (citarlo, no re-decidirlo), módulo donde
 aterriza el feature, naturaleza del cambio (nuevo módulo / extensión de
 existente / endpoint nuevo), tamaño estimado.]
+
+**Delivery strategy:** `vertical`
 
 ## 2. Architecture
 
@@ -168,6 +177,11 @@ el manejo de errores existente.]
 - Validación cliente + servidor (patrón heredado).
 - Si el componente existente falla (ej. `UserService` lanza), el delta propaga el error sin alterar el contrato existente.
 
+### Security Scope
+
+[Controles nuevos y heredados para auth, permisos, datos, secretos, entradas e
+integraciones. Si no aplica, declarar limites concretos. Nunca vacio.]
+
 ## 8. Testing Strategy (delta + regresión)
 
 ### Tests del delta
@@ -221,7 +235,7 @@ y test que lo valida.]
 
 ### Regla 2: Revisable en una sentada
 
-- Target: **200-500 líneas** (más corto que un design greenfield porque solo describe el delta).
+- Sin minimo: el delta debe ser tan corto como permita decidir sin ambiguedad.
 - Hard limit: 600 líneas.
 - Si pasa de 600, el feature es demasiado grande para un solo ciclo de mantenimiento. Hay que partirlo en sub-features.
 
@@ -358,9 +372,10 @@ graph TB
 
 ### Estructura
 
+- [ ] El frontmatter declara `artifact: design`, `status: draft` y campos de aprobacion nulos.
 - [ ] Existen las 9 secciones, en orden, con nombres exactos.
 - [ ] La sección 2 tiene 2.1 Arquitectura Heredada Y 2.2 Delta Architecture.
-- [ ] El archivo está entre 200-600 líneas.
+- [ ] El archivo no excede 600 lineas y no contiene relleno para alcanzar un minimo.
 
 ### Delta-scope
 
@@ -388,6 +403,7 @@ graph TB
 - [ ] Tabla de Traceability tiene DOS secciones: criterios del delta + invariantes preservadas.
 - [ ] Cada criterio EARS del requirements del delta aparece en Traceability con componente y test.
 - [ ] Cada invariante del requirements aparece en Traceability con componente existente y test de regresión.
+- [ ] `Security Scope` existe y contiene decisiones o una exclusion concreta.
 
 ### Reglas absolutas
 

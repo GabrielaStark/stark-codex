@@ -1,3 +1,11 @@
+---
+artifact: tasks
+status: draft
+approved_by: null
+approved_at: null
+delivery_strategy: vertical
+---
+
 <!--
 TEMPLATE: tasks.md
 Framework: stark-codex
@@ -5,7 +13,8 @@ Framework: stark-codex
 Reglas absolutas:
 - Cada tarea: checkbox + número + verbo concreto + sub-pasos + criterio de hecho + footer
 - Una tarea = una sesión de agente (1-3 archivos, 50-200 líneas)
-- Orden por dependencias técnicas, NO por valor de negocio
+- Rebanadas verticales verificables por defecto
+- Orden por capas SOLO si design.md declara delivery_strategy: layered y esta aprobado
 - Tests SIEMPRE como tareas independientes, NUNCA como sub-pasos
 - Footer obligatorio: _Requirements: X.Y, ..._  (puede ser `-` para setup)
 - Cada criterio EARS del requirements.md debe estar referenciado en al menos una tarea
@@ -26,98 +35,48 @@ Verbos permitidos: Implementar, Crear, Modificar, Agregar, Refactorizar,
 
 # Tasks: [Nombre del feature o sistema]
 
-## Setup
+## Walking Skeleton
 
-- [ ] 1. Configurar estructura inicial del proyecto
-  - Crear estructura de carpetas: `src/{ui,api,services,repositories,db}`
-  - Inicializar dependencias del package manager
-  - Configurar linter, formatter, y tsconfig (si aplica)
-  - Criterio de hecho: `npm install` corre limpio, linter pasa en proyecto vacío
+- [ ] 1. Crear el recorrido minimo ejecutable del sistema
+  - Configurar solo la estructura y dependencias requeridas por el primer flujo
+  - Conectar entrada, comportamiento minimo y salida observable sin datos ficticios ocultos
+  - Criterio de hecho: el sistema arranca y el recorrido minimo se verifica de extremo a extremo
   - _Requirements: -_
 
-- [ ] 2. Configurar entorno de testing
-  - Instalar framework de tests (vitest/jest/playwright según design §8)
-  - Configurar coverage y CI mínimo
-  - Criterio de hecho: `npm test` corre con un test trivial pasando
-  - _Requirements: -_
+## Slice 1: [Capacidad observable]
 
-## Data Model
-
-- [ ] 3. Crear schema y migración de tabla [nombre]
-  - Definir entidad según design §3
-  - Generar migración con índices declarados
-  - Aplicar migración localmente
-  - Criterio de hecho: tabla existe, índices verificables con `\d` o equivalente
+- [ ] 2. Implementar el recorrido minimo de [capacidad]
+  - Tocar solo las piezas necesarias desde la entrada hasta la salida
+  - Aplicar contratos y decisiones de design relevantes a [X.Y]
+  - Incluir validacion y permisos definidos en Security Scope
+  - Criterio de hecho: [actor] puede completar [resultado observable]
   - _Requirements: [X.Y]_
 
-<!-- Repetir tarea por cada entidad del design §3 -->
-
-## Data Access Layer
-
-- [ ] N. Implementar repositorio [NombreRepository]
-  - Crear archivo `src/repositories/[nombre]Repository.ts`
-  - Implementar métodos según contratos del design §4
-  - Aislar queries: ningún SQL fuera de este archivo
-  - Criterio de hecho: métodos compilan, types pasan
-  - _Requirements: [X.Y, X.Z]_
-
-- [ ] N+1. Tests de integración para [NombreRepository]
-  - Caso éxito: insert + read recupera el dato correctamente
-  - Caso error: constraint violation retorna error tipado
-  - Caso borde: query sobre tabla vacía
-  - Criterio de hecho: todos los tests del archivo pasan
-  - _Requirements: [X.Y, X.Z]_
-
-## Business Logic
-
-- [ ] N. Implementar servicio [NombreService]
-  - Crear archivo `src/services/[nombre]Service.ts`
-  - Implementar casos de uso según design §2 y §4
-  - Validar reglas de negocio antes de delegar al repository
-  - Criterio de hecho: lógica pura, no toca BD directo
+- [ ] 3. Probar el recorrido de [capacidad]
+  - Cubrir caso feliz, error EARS y control de seguridad aplicable
+  - Criterio de hecho: las pruebas enfocadas pasan y demuestran [X.Y]
   - _Requirements: [X.Y]_
 
-- [ ] N+1. Tests unitarios para [NombreService]
-  - Mockear repositorios
-  - Cubrir camino feliz y casos error EARS del requirements
-  - Criterio de hecho: coverage > 80% del archivo
-  - _Requirements: [X.Y]_
+## Slice 2: [Siguiente capacidad observable]
 
-## API / Interface
+<!-- Repetir el par implementacion + tests por cada rebanada. -->
 
-- [ ] N. Implementar endpoint/handler [nombre]
-  - Crear archivo `src/api/[nombre].ts`
-  - Validar payload de entrada con schema
-  - Invocar servicio correspondiente
-  - Mapear errores del servicio a códigos tipados del design §4
-  - Criterio de hecho: endpoint compila, contratos coinciden con design §4
-  - _Requirements: [X.Y]_
+- [ ] N. Implementar [capacidad]
+  - [Piezas minimas necesarias]
+  - Criterio de hecho: [resultado observable]
+  - _Requirements: [X.Z]_
 
-- [ ] N+1. Tests de integración para endpoint [nombre]
-  - Caso éxito: payload válido → respuesta esperada
-  - Caso error: cada tipo de error EARS retorna código correcto
-  - Caso borde: payload mal formado / faltante
-  - Criterio de hecho: todos los tests pasan
-  - _Requirements: [X.Y, X.Z]_
+- [ ] N+1. Probar [capacidad]
+  - [Casos EARS relevantes]
+  - Criterio de hecho: [comando o evidencia concreta]
+  - _Requirements: [X.Z]_
 
-## UI / Client
+## System Validation
 
-- [ ] N. Implementar pantalla/componente [nombre]
-  - Crear componente según wireframes o descripción del requirements
-  - Validar input en cliente (espejo de validación servidor)
-  - Invocar API correspondiente
-  - Manejar estados: loading, success, error tipados
-  - Criterio de hecho: componente renderiza, integra con API mockeada
-  - _Requirements: [X.Y]_
-
-## Integration Tests (E2E)
-
-- [ ] N. Tests E2E del flujo "[nombre del flujo crítico]"
-  - Cubrir el flujo completo según design §6
-  - Camino feliz: usuario completa la operación de inicio a fin
-  - Camino error: al menos un caso de error del requirements
-  - Criterio de hecho: tests E2E pasan en CI
-  - _Requirements: [X.Y, X.Z, X.W]_
+- [ ] N. Validar los flujos completos aprobados
+  - Ejecutar la suite relevante y los recorridos criticos de design §6
+  - Criterio de hecho: todos los criterios EARS tienen evidencia y no hay regresiones conocidas
+  - _Requirements: [X.Y, X.Z, ...]_
 
 ## Documentation
 

@@ -1,3 +1,10 @@
+---
+artifact: requirements
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Requirements: [Nombre del feature]
 
 > Feature de mantenimiento sobre el sistema `<nombre-sistema>`.
@@ -65,6 +72,11 @@ Cada invariante con referencia al código que la implementa hoy.]
 ## Non-Functional Requirements (del delta)
 
 [Solo si el feature introduce restricciones nuevas. EARS estándar.]
+
+## Security Scope
+
+[Auth, permisos, datos sensibles, entradas externas e integraciones afectadas por el
+delta. Si no aplica, declarar por que con una linea concreta. No dejar vacio.]
 
 ## Tests Existentes a Preservar
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Requirements"
+  short_description: "Formaliza requirements verificables con EARS"
+  default_prompt: "Usa $stark-requirements para levantar los requirements de este caso."

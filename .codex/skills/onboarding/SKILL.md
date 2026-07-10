@@ -1,8 +1,6 @@
 ---
 name: onboarding
-description: "Protocolo de reconocimiento para proyectos heredados o de mantenimiento. Genera docs/CODEX.md y docs/BIG_PICTURE.md con análisis completo del estado actual del proyecto."
-metadata:
-  short-description: Reconocer un proyecto existente
+description: "Protocolo de reconocimiento para proyectos heredados o de mantenimiento. Genera docs/CODEX.md y docs/BIG_PICTURE.md con analisis completo del estado actual del proyecto. Usa este skill antes del primer feature de mantenimiento cuando falta contexto tecnico fiable."
 ---
 
 # Reconocimiento de Proyecto — Protocolo de Onboarding

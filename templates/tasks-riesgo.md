@@ -1,3 +1,11 @@
+---
+artifact: tasks
+status: draft
+approved_by: null
+approved_at: null
+delivery_strategy: risk-ordered
+---
+
 # Tasks: [Nombre del feature]
 
 > Feature de mantenimiento sobre `<nombre-sistema>`.

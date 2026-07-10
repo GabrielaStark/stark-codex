@@ -15,6 +15,9 @@ Si una funcionalidad recibe entrada externa, muestra datos, persiste informació
 
 ## Requirements
 
+Todo requirements incluye `## Security Scope`. La seccion no se omite: enumera la
+superficie sensible o declara con precision por que no aplica.
+
 Agregar criterios EARS cuando aplique:
 
 - Autenticación: quién debe iniciar sesión.
@@ -39,6 +42,9 @@ El prototipo no debe:
 Si la revisión visual descubre un permiso, dato sensible o flujo nuevo, volver a requirements.
 
 ## Design
+
+Todo design incluye `### Security Scope` dentro de Error & Edge Case Strategy. La
+seccion traduce el alcance del requirements a decisiones verificables.
 
 Cuando aplique, decidir explícitamente:
 

@@ -95,6 +95,8 @@ Cada iteracion debe tener su log:
 **Fecha de presentacion al cliente**: YYYY-MM-DD
 **URL desplegada**: <url>
 **Status**: PENDIENTE | EN_REVISION | APROBADO | REQUIERE_NUEVA_ITERACION
+**Aprobado por**: null | <nombre>
+**Aprobado en**: null | <fecha-hora ISO 8601>
 
 ## Feedback del cliente
 
@@ -113,6 +115,10 @@ Cada iteracion debe tener su log:
 [ ] Iterar a vN+1
 [ ] Volver a requirements
 ```
+
+El log nace con aprobacion nula. Tras una frase explicita del humano, Codex cambia
+el log mas reciente a `Status: APROBADO`, marca la decision y registra quien/cuando.
+No infiere este estado por feedback positivo o por la existencia del prototipo.
 
 ## Valvula de retorno
 
@@ -148,6 +154,7 @@ Plataformas comunes:
 - [ ] Existe `context/`.
 - [ ] Existe `DEPLOY.md`.
 - [ ] Existe `validation-log-vN.md`.
+- [ ] El validation log tiene Status, Aprobado por y Aprobado en.
 - [ ] Todas las pantallas tienen banner.
 - [ ] Todos los datos visibles son falsos.
 - [ ] No hay llamadas a APIs reales.

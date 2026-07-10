@@ -1,3 +1,10 @@
+---
+artifact: requirements
+status: draft
+approved_by: null
+approved_at: null
+---
+
 <!--
 TEMPLATE: requirements.md
 Framework: stark-codex
@@ -70,6 +77,16 @@ Ejemplo:
 -->
 
 [Listar requerimientos no funcionales si aplican, en formato EARS.]
+
+## Security Scope
+
+<!--
+Declarar auth, permisos, datos sensibles, entradas externas e integraciones que
+aplican. Si ninguno aplica, escribir una sola linea concreta indicando los limites.
+No dejar esta seccion vacia.
+-->
+
+[Alcance de seguridad o razon concreta por la que no aplica.]
 
 ## Out of Scope
 

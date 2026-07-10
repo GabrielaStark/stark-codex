@@ -5,8 +5,8 @@ description: >-
   atomicas y verificables, enrutando por caso. Caso CONSTRUCCION (nuevo/reingenieria):
   tareas ordenadas por dependencia tecnica / rebanadas verticales (docs/tasks.md),
   con footer de trazabilidad EARS. Caso MANTENIMIENTO: tareas ordenadas POR RIESGO de
-  regresion (Regression Shield primero, No-Regression Validation al final) en
-  docs/features/<slug>/tasks.md, con trazabilidad doble (EARS + invariantes). Usa este
+  regresion (Regression Shield primero, No-Regression Validation al final) bajo
+  docs/features/, con trazabilidad doble (EARS + invariantes). Usa este
   skill solo cuando design y requirements del caso esten aprobados. NO lo uses antes,
   ni para ejecutar las tareas (eso es stark-build).
 ---
@@ -25,9 +25,10 @@ Antes de actuar:
 
 ## Precondicion obligatoria
 
-El design Y el requirements del caso deben estar **aprobados**. Verifica que existan
-(`rg --files`); si no estas seguro de la aprobacion, pregunta antes de avanzar.
-Saltarse esto = construir sobre arena.
+El design y requirements correspondientes deben existir y tener `status: approved`
+en su frontmatter. Si falta el estado o sigue en `draft`, solicita aprobacion
+explicita y detente. Si el humano aprueba, persiste primero el gate segun
+`AGENTS.md`.
 
 ## Detecta el caso
 
@@ -38,11 +39,12 @@ Saltarse esto = construir sobre arena.
 
 Cada tarea debe ser verificable y, cuando sea posible, producir funcionalidad visible
 o demostrable, no solo una capa interna aislada. Respeta `delivery_strategy` del
-design (`vertical` por defecto; `layered` solo si el design lo indica).
+design (`vertical` por defecto; `layered` solo si el design lo justifica y el humano
+aprobo esa decision).
 
 ---
 
-## Caso CONSTRUCCION — descomposicion por dependencia tecnica
+## Caso CONSTRUCCION — rebanadas verticales por defecto
 
 1. **Lectura completa**: `design.md` y `requirements.md` (para mapear cada criterio
    EARS), `CONSTITUTION.md` si existe. Lista componentes, nº estimado de tareas y
@@ -58,7 +60,9 @@ design (`vertical` por defecto; `layered` solo si el design lo indica).
    (sin huerfanos); tareas sin justificacion = sobran.
 5. **Auto-validacion + podado**: checklist de `references/construccion.md`; quita
    redundantes, parte las demasiado grandes, promueve tests escondidos como subpaso.
-6. **Cierre**: con aprobacion explicita. Siguiente paso: `stark-build`.
+6. **Cierre**: crea el output con `artifact: tasks`, `status: draft`, estrategia y
+   campos de aprobacion nulos. Solo una aprobacion explicita cambia ese estado.
+   Siguiente paso: `stark-build`.
 
 ---
 
@@ -89,7 +93,9 @@ El orden NO es por capa (el sistema ya tiene Setup/Data Model). El orden ES:
 5. **Auto-validacion + podado**: checklist de `references/mantenimiento.md` (existe
    Regression Shield al inicio con ≥1 tarea; existe No-Regression Validation al final;
    blindajes antes de sus modificaciones; integraciones aisladas).
-6. **Cierre**: con aprobacion explicita. Recuerda al humano: ejecutar una unidad por
+6. **Cierre**: crea el output con `artifact: tasks`, `status: draft`,
+   `delivery_strategy: risk-ordered` y campos de aprobacion nulos. Solo una
+   aprobacion explicita cambia ese estado. Recuerda al humano: ejecutar una unidad por
    sesion con `stark-build`; la primera tarea (Regression Shield #1) corre la suite
    existente y NO se toca codigo hasta que pase; si rompe, detenerse y reportar.
 

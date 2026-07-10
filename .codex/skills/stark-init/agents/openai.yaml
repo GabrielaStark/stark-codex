@@ -1,0 +1,4 @@
+interface:
+  display_name: "STARK Init"
+  short_description: "Prepara un proyecto para el pipeline STARK"
+  default_prompt: "Usa $stark-init para preparar este proyecto y detectar su caso de uso."

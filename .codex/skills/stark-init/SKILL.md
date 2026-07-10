@@ -26,7 +26,8 @@ invocacion). Si viene vacio o ambiguo, **pregunta** cual aplica:
 - `nuevo`: proyecto desde cero.
 - `reingenieria`: existe codigo vivo que se va a reescribir o modernizar.
 - `mantenimiento`: codigo en produccion al que se agrega una feature sin romperlo.
-- `prototipo`: mockup interactivo rapido para validar UI sin construir el sistema completo.
+- `prototipo`: encargo throwaway de UI que aun requiere requirements formales y
+  aprobados antes de generar la maqueta.
 
 ## 2. Explica la secuencia
 
@@ -37,7 +38,7 @@ Muestra la secuencia del caso elegido y el siguiente skill a invocar:
 | nuevo | `stark-init` → `stark-requirements` → [`stark-prototype`] → `stark-design` → `stark-tasks` → `stark-build` |
 | reingenieria | `stark-init` + sustrato → `stark-requirements` → [`stark-prototype`] → `stark-design` → `stark-tasks` → `stark-build` |
 | mantenimiento | `stark-init` + sustrato → `stark-requirements <feature>` → [`stark-prototype <feature>`] → `stark-design <feature>` → `stark-tasks <feature>` → `stark-build <feature>` |
-| prototipo | `stark-init` → `stark-requirements` ligero → `stark-prototype` |
+| prototipo | `stark-init` → `stark-requirements` → aprobacion → `stark-prototype` |
 
 En Codex cada fase se invoca como skill: `$stark-requirements`, `$stark-design`,
 etc., o describiendo la tarea para que Codex elija el skill por su `description`.
@@ -57,8 +58,10 @@ etc., o describiendo la tarea para que Codex elija el skill por su `description`
   existe. Crea `docs/features/<slug>/intent.md` desde `templates/intent.md`. Si
   falta el slug, preguntalo.
 
-- **PROTOTIPO**: prepara un requirements ligero o pide al humano el brief minimo.
-  No lo confundas con codigo de produccion.
+- **PROTOTIPO**: asegura `docs/inputs/` y pide ahi el brief minimo. El siguiente skill
+  es `stark-requirements`; no generes una maqueta hasta que el requirements formal
+  tenga `status: approved`. El prototipo sigue siendo throwaway y no es codigo de
+  produccion.
 
 ## 4. Cierra
 

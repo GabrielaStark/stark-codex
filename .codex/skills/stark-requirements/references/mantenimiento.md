@@ -20,6 +20,13 @@ Regla de oro: **si un desarrollador que nunca tocó este código pudiera impleme
 El archivo SIEMPRE tiene esta estructura, en este orden:
 
 ```markdown
+---
+artifact: requirements
+status: draft
+approved_by: null
+approved_at: null
+---
+
 # Requirements: [Nombre del feature]
 
 > Feature de mantenimiento sobre el sistema `<nombre-sistema>`. Este documento describe **el delta**, no el sistema completo.
@@ -92,6 +99,11 @@ las garantías de "no romper nada".]
 
 [Solo si el feature introduce restricciones nuevas: performance, seguridad,
 accesibilidad, compatibilidad. EARS estándar.]
+
+## Security Scope
+
+[Auth, permisos, datos sensibles, entradas externas e integraciones afectadas por
+el delta. Si no aplica, declarar los limites concretos. Nunca vacio.]
 
 ## Tests Existentes a Preservar
 
@@ -242,12 +254,14 @@ Antes de declarar el `requirements.md` de mantenimiento terminado, ejecutar ment
 
 ### Estructura específica de mantenimiento
 
+- [ ] El frontmatter declara `artifact: requirements`, `status: draft` y campos de aprobacion nulos.
 - [ ] Existe sección `## Contexto` con el "qué/por qué/quién/dónde vive".
 - [ ] Existe sección `## Surface of Contact` con tabla rellena (mínimo 1 fila).
 - [ ] Existe sección `## Invariantes Preservadas` con mínimo 1 invariante numerada `I.N`.
 - [ ] Cada invariante tiene comentario `<!-- source: archivo:líneas -->`.
 - [ ] Existe sección `## Tests Existentes a Preservar` con tabla rellena.
 - [ ] Existe sección `## Requirements (del delta)` con al menos un `### Requirement N`.
+- [ ] Existe seccion `## Security Scope` y no esta vacia.
 - [ ] Existe sección `## Out of Scope (del feature)`.
 
 ### Reglas EARS (mismas que stark-requirements)
