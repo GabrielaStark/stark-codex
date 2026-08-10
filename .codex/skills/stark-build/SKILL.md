@@ -22,6 +22,8 @@ Antes de actuar:
   archivos, pagos, integraciones, red o entradas externas.
 - Lee **completo** `references/reglas.md` (constitucion de ejecucion). Sus reglas
   son absolutas.
+- Si existe `CONSTITUTION.md`, leelo completo y trata patrones, vetos, seguridad y
+  umbrales de calidad como restricciones duras.
 
 ## Regla absoluta
 
@@ -41,8 +43,9 @@ critica.
 - **Mantenimiento**: `docs/features/<slug>/{requirements,design,tasks}.md` y, si
   existen, `docs/CODEX.md`, `docs/BIG_PICTURE.md`, `docs/REGLAS_DE_NEGOCIO.md`.
 
-Antes de ejecutar, verifica que el `tasks.md` elegido tenga `status: approved` en su
-frontmatter. Si falta o sigue en `draft`, detente y solicita aprobacion explicita.
+Antes de ejecutar, verifica que el `tasks.md` elegido tenga `status: approved` y
+pase `python3 .codex/scripts/sello.py verificar-doc <ruta>`. Si cualquiera falla,
+detente y solicita aprobacion/reaprobacion explicita.
 
 ## Workflow obligatorio
 
@@ -53,10 +56,14 @@ Sigue el workflow completo de `references/reglas.md`. En resumen:
    contexto necesario (task, referencias de requirements/design, archivos
    relacionados). Confirma si hay ambiguedad.
 2. **Ejecutar**: cambios acotados a lo necesario. Respeta patrones del repo. No
-   hagas refactors no pedidos. No marques la tarea completa todavia.
-3. **Verificar**: corre pruebas enfocadas, lint/typecheck/build si aplica. Si no
-   puedes verificar, dilo con precision. En mantenimiento, confirma que las
-   invariantes referenciadas siguen cubiertas.
+   hagas refactors no pedidos. Valida entradas en servidor, parametriza
+   queries/comandos, aplica autorizacion por endpoint, usa secretos solo desde el
+   entorno, evita datos sensibles en logs/errores y nunca dejes `catch` vacios. No
+   marques la tarea completa todavia.
+3. **Verificar**: corre pruebas enfocadas, lint/typecheck/build y auditoria de
+   dependencias si aplican; reporta vulnerabilidades altas/criticas. Si no puedes
+   verificar, dilo con precision. En mantenimiento, confirma que las invariantes
+   referenciadas siguen cubiertas.
 4. **Actualizar task**: marca `[x]` solo si el criterio de hecho se cumple, la
    verificacion paso (o la limitacion fue aprobada) y no quedan cambios a medias.
 5. **Reportar**: tarea ejecutada, archivos modificados, pruebas/comandos corridos,
@@ -70,3 +77,10 @@ Sigue el workflow completo de `references/reglas.md`. En resumen:
 - Cambiar requirements/design durante ejecucion (si descubres un bloqueo, detente y
   reporta).
 - Tocar git sin orden explicita.
+
+## Evidencia del lote
+
+La aprobacion humana valida software funcionando. Solo despues, y unicamente con
+autorizacion git explicita, puede crearse el commit/tag con `sellar-lote` segun
+`AGENTS.md`. Aprobar la tarea no autoriza instalar hooks, commitear, etiquetar ni
+hacer push.

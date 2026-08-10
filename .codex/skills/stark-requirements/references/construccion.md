@@ -22,6 +22,8 @@ approved_at: null
 
 # Requirements: [Nombre del feature o sistema]
 
+> Estado: PENDIENTE
+
 ## Introduction
 
 [Párrafo descriptivo: qué es el sistema/feature, qué problema resuelve,
@@ -71,6 +73,8 @@ como lo que sí. Evita scope creep y suposiciones del LLM downstream.]
 
 ### Reglas estructurales
 
+- **Gate**: nace `draft`/`PENDIENTE`; la aprobacion explicita actualiza el
+  frontmatter y genera el receipt sha256. Ambos deben validar antes de avanzar.
 - **User Story SIEMPRE en español**, formato exacto: `Como X, quiero Y, para Z`. Nunca abreviar, nunca omitir el "para Z" (sin objetivo de negocio, el LLM optimiza para correctitud funcional pero pierde sentido).
 - **Acceptance Criteria SIEMPRE en inglés**, formato EARS estricto (ver sección 3).
 - **Numeración**: Requirements numerados como `### Requirement N`. Criterios dentro de cada requirement numerados con `1.`, `2.`, etc.

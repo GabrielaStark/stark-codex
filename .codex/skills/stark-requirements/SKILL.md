@@ -20,7 +20,7 @@ escribir; sus reglas son absolutas (no las rompas aunque "tenga sentido").
 
 Todo requirements generado comienza con frontmatter `artifact: requirements`,
 `status: draft` y campos de aprobacion nulos. Solo una aprobacion humana explicita
-cambia ese estado, siguiendo `AGENTS.md`.
+cambia ese estado y genera su receipt, siguiendo `AGENTS.md`.
 
 Antes de actuar:
 
@@ -53,8 +53,8 @@ lo capturado, no extraes informacion nueva del cliente final.
    `docs/inputs/` no existe o esta vacio, **detente y pregunta** donde esta el
    material. Resume en 5-10 bullets que encontraste; no avances sin confirmacion.
 2. **Identificacion de huecos**: actores no definidos, casos borde, NFR ausentes,
-   out-of-scope implicito, terminos de dominio ambiguos. Presentalos como preguntas
-   numeradas y espera respuestas.
+   out-of-scope implicito, terminos de dominio ambiguos y clasificacion de datos
+   sensibles. Presentalos como preguntas numeradas y espera respuestas.
 3. **Sintesis incremental**: genera el borrador siguiendo `references/construccion.md`,
    **escribelo a disco** desde el primer borrador en `docs/requirements.md`, y
    muestralo seccion por seccion (Introduction, luego cada `### Requirement N`). Itera
@@ -79,7 +79,8 @@ effect). Ante la duda, pregunta antes de clasificar.
    contradicen, alerta al humano.
 3. **Clasificacion feature vs bug**: feature intencional → criterio EARS; probable
    feature → confianza `medium`, marcado para validar; probable bug → seccion
-   `## Detected Anomalies` (el humano decide).
+   `## Detected Anomalies` (el humano decide). Anomalias de seguridad nunca se
+   normalizan como comportamiento a preservar ni copian secretos a la spec.
 4. **Sintesis incremental**: sigue `references/construccion.md`. Cada criterio
    derivado de codigo lleva `<!-- confidence: high|medium|low; source: ruta:lineas -->`.
    Escribe a disco; muestra seccion por seccion. Ningun criterio `low` sobrevive al
@@ -117,9 +118,10 @@ humano que lo llene desde `templates/intent.md`.
    modificar, EXISTENTES a consumir sin tocar, y EXISTENTES cercanos que NO se tocan.
    Busca los tests que cubren cada modulo tocado.
 3. **Identificacion de invariantes**: contratos externos, comportamientos criticos,
-   reglas de seguridad/autorizacion, performance con SLA. Cada invariante con
-   `<!-- source: ... -->`; clasifica con-test / sin-test (gap a blindar). Ante la
-   duda de si algo es invariante real, pregunta.
+   reglas de seguridad/autorizacion, performance con SLA. Cada regla fuente se
+   clasifica `confirmada`, `inferida` o `en-duda`; solo las dos primeras pueden
+   convertirse en invariantes y cada una lleva `<!-- source: ... -->`. Clasifica
+   con-test / sin-test; lo `en-duda` se pregunta, nunca se eleva silenciosamente.
 4. **Resolucion de huecos** (actores/permisos, casos borde, NFR del feature,
    out-of-scope, jerga): preguntas numeradas.
 5. **Sintesis incremental** siguiendo `references/mantenimiento.md`. Escribe a disco
@@ -152,3 +154,10 @@ el checklist y re-aprueba con el humano antes de continuar.
 - ❌ Hablar de implementacion (frameworks, librerias, BD): eso es `stark-design`.
 - ❌ Mezclar varios comportamientos en un criterio (un criterio = una respuesta).
 - ❌ Auto-aprobar: el gate humano es obligatorio.
+
+## Gate de cierre
+
+Tras una aprobacion explicita, persiste el frontmatter y ejecuta `sellar-doc` segun
+`AGENTS.md` (con `--re-sellar` si corresponde). Sin frontmatter aprobado y receipt
+valido el requirements no habilita la fase siguiente. Sellar contenido no autoriza
+ninguna operacion git.

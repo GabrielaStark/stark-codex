@@ -32,6 +32,10 @@ docs/features/
 5. Si el feature tiene UI, invoca `$stark-prototype <slug>` para generar `docs/features/<slug>/prototype/`.
 6. Pasa por los gates humanos (requirements → prototype opcional → design → tasks) y ejecuta tarea por sesión.
 
+Cada regla heredada usada como invariante conserva su procedencia:
+`confirmada`, `inferida` o `en-duda`. Una regla `en-duda` debe resolverse con el
+stakeholder; nunca entra silenciosamente al Regression Shield.
+
 ## Sustrato recomendado (en `docs/` raíz, no aquí)
 
 Antes de empezar el primer feature de mantenimiento sobre un sistema, conviene generar:

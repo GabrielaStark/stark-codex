@@ -29,6 +29,8 @@ La conversación coordina el trabajo; los archivos conservan el estado.
 | Entender cómo está construido el framework | [ARQUITECTURA_CODEX.md](ARQUITECTURA_CODEX.md) |
 | Consultar rutas, gates y casos de uso | [REFERENCIA.md](REFERENCIA.md) |
 | Diseñar una superficie sensible | [SEGURIDAD.md](SEGURIDAD.md) |
+| Entender decisiones deliberadas | [DECISIONES.md](DECISIONES.md) |
+| Resolver un bloqueo | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
 
 Ruta recomendada para una primera adopción:
 
@@ -44,7 +46,7 @@ completos para ejecutar un feature.
 Este bloque se ejecuta en una terminal normal:
 
 ```bash
-bash scripts/check-framework.sh
+python3 scripts/verificar.py
 ```
 
 Este bloque se escribe en el chat o composer de Codex:
@@ -76,7 +78,7 @@ Son decisiones diferentes y ambas pueden ser necesarias.
 ## Fuente de verdad
 
 - Metodología del proyecto: `AGENTS.md`, skills y references de este repositorio.
-- Estado del feature: `requirements.md`, `design.md` y `tasks.md` aprobados.
+- Estado del feature: specs aprobadas y receipts válidos.
 - Capacidades de Codex: documentación oficial enlazada desde
   [HERRAMIENTAS_CODEX.md](HERRAMIENTAS_CODEX.md).
 

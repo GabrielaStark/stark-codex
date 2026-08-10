@@ -54,7 +54,8 @@ El objetivo no es que Codex escriba mas codigo. Es que escriba el codigo correct
 5. **Seguridad por diseño**: validacion, permisos, errores, secretos y datos sensibles no se sacrifican.
 6. **Trazabilidad**: design rastrea a requirements; tasks rastrean a design/requirements; codigo viene de una task.
 7. **Una unidad por sesion**: por defecto una tarea; excepcionalmente un lote pequeno aprobado, verificable y de bajo riesgo.
-8. **Estado persistente**: cada spec guarda si esta en borrador o aprobada; una sesion nueva no depende de recordar el chat anterior.
+8. **Evidencia RDD**: cada spec aprobada conserva un receipt sha256; cada lote
+   validado puede quedar ligado a su commit mediante un tag anotado.
 
 ## Quick Start
 
@@ -96,8 +97,18 @@ cp -r /tmp/stark-codex/AGENTS.md /tmp/stark-codex/.codex /tmp/stark-codex/templa
 mkdir -p docs/documentacion docs/features docs/inputs docs/analysis
 cp /tmp/stark-codex/docs/documentacion/*.md docs/documentacion/
 cp /tmp/stark-codex/docs/features/README.md docs/features/
+cp /tmp/stark-codex/requirements-dev.txt .
+cp /tmp/stark-codex/LICENSE LICENSE.stark
 rm -rf /tmp/stark-codex
 ```
+
+### Herramienta local, producto versionado
+
+En un repo consumidor, `AGENTS.md`, `.codex/`, `templates/`, `scripts/`,
+`docs/documentacion/`, `docs/features/README.md` y `LICENSE.stark` son la herramienta local y pueden
+gitignorearse. El código del proyecto, sus specs, `docs/.stark/receipts/`,
+`docs/.stark/STARK.md`, `CONSTITUTION.md` y los tags de lote son producto/evidencia y
+sí se versionan. Ignorar la herramienta no borra sus archivos del disco.
 
 Para mantenimiento, antes del primer feature genera el sustrato del repo:
 
@@ -121,8 +132,8 @@ Antes de entregar el repo a un dev, confirma en ~2 minutos que Codex carga los s
    → invocacion implicita: Codex debe elegir stark-requirements por su description.
 ```
 
-Tambien puedes ejecutar `bash scripts/check-framework.sh` para validar la estructura
-del template, frontmatter y metadata de interfaz. Si los pasos responden bien, la
+Tambien puedes ejecutar `python3 scripts/verificar.py` para validar estructura,
+frontmatter, metadata, enlaces y residuos de Claude. Si responde bien, la
 instalacion esta lista. Si `/skills` no lista los skills, consulta la nota de
 compatibilidad en
 [Herramientas de Codex](docs/documentacion/HERRAMIENTAS_CODEX.md#3-skills); las rutas
@@ -180,6 +191,7 @@ stark-codex/
 ├── AGENTS.md                 # constitucion (Codex la auto-carga)
 ├── .codex/
 │   ├── config.toml           # aprobacion de herramientas y sandbox
+│   ├── scripts/sello.py      # receipts, tags y candado pre-push
 │   └── skills/               # un skill por fase + auxiliares
 │       └── stark-*/
 │           ├── agents/openai.yaml # metadata nativa de interfaz
@@ -189,6 +201,8 @@ stark-codex/
 │   ├── analysis/
 │   ├── features/
 │   └── documentacion/
+├── scripts/                  # verificador + pruebas RDD
+├── .github/workflows/        # CI del framework
 └── templates/
 ```
 
@@ -221,8 +235,9 @@ Cada fase requiere aprobacion humana antes de avanzar. En mantenimiento, el Regr
 
 `requirements.md`, `design.md` y `tasks.md` nacen con `status: draft` en su
 frontmatter. Cuando el humano aprueba explicitamente, Codex cambia ese artefacto a
-`status: approved` y registra quien/cuando. La fase siguiente verifica ese estado,
-por lo que el gate sobrevive a cambios de sesion.
+`status: approved`, registra quien/cuando y genera un receipt sha256 con
+`.codex/scripts/sello.py`. La fase siguiente valida ambos controles, por lo que el
+gate sobrevive a cambios de sesion y detecta ediciones posteriores.
 
 En build, la unidad normal es una tarea. Un lote pequeno solo es valido si el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y verificables juntas.
 
@@ -243,3 +258,5 @@ Apruebo tasks. Ejecuta $stark-build tarea 1.
 - [Seguridad](docs/documentacion/SEGURIDAD.md)
 - [Quickstart](docs/documentacion/QUICKSTART.md)
 - [Referencia](docs/documentacion/REFERENCIA.md)
+- [Decisiones](docs/documentacion/DECISIONES.md)
+- [Troubleshooting](docs/documentacion/TROUBLESHOOTING.md)

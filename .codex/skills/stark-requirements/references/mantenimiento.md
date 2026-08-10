@@ -31,6 +31,8 @@ approved_at: null
 
 > Feature de mantenimiento sobre el sistema `<nombre-sistema>`. Este documento describe **el delta**, no el sistema completo.
 
+> Estado: PENDIENTE
+
 ## Contexto
 
 [Párrafo descriptivo:
@@ -65,14 +67,22 @@ Niveles de riesgo:
 Cada invariante con referencia al código que la implementa hoy. Estas son
 las garantías de "no romper nada".]
 
-1. **I.1** — Los usuarios con rol `ADMIN` mantienen acceso a todos los endpoints actuales sin modificación.
+1. **I.1** (`confirmada`) — Los usuarios con rol `ADMIN` mantienen acceso a todos los endpoints actuales sin modificación.
    <!-- source: src/auth/RoleGuard.java:42-58 -->
-2. **I.2** — El cálculo de ISR existente no cambia sus resultados para entradas idénticas.
+2. **I.2** (`confirmada`) — El cálculo de ISR existente no cambia sus resultados para entradas idénticas.
    <!-- source: src/tax/IsrCalculator.java:120-180; tests: TaxCalculatorTest.testIsrStandardCases -->
-3. **I.3** — El endpoint `POST /api/users` sigue retornando 201 con el mismo payload que hoy.
+3. **I.3** (`inferida`) — El endpoint `POST /api/users` sigue retornando 201 con el mismo payload que hoy.
    <!-- source: src/users/UserController.java:34-67 -->
 
 [...]
+
+## Decisiones sobre hallazgos en-duda
+
+| Hallazgo | Decisión | Quién decidió | Fecha |
+|---|---|---|---|
+
+[Cada decisión es `preservar por alcance`, `corregir dentro del cambio` o
+`diferir`. Si no hay hallazgos, escribirlo explícitamente.]
 
 ## Requirements (del delta)
 
@@ -139,6 +149,10 @@ como lo que sí. Evita scope creep dentro del mantenimiento.]
 - **Surface of Contact es obligatoria.** Sin esta tabla, el design no puede acotar el delta. Si vacía, el feature no tiene justificación para estar en mantenimiento (¿es realmente un delta?).
 - **Invariantes Preservadas es obligatoria.** Mínimo 1 invariante. Si no hay invariantes que preservar, probablemente es greenfield o brownfield-rewrite, no mantenimiento.
 - **Cada invariante lleva referencia al código** con comentario HTML `<!-- source: archivo:líneas -->`. Sin la fuente, la invariante no es auditable.
+- **Cada invariante declara procedencia**: `confirmada` o `inferida`. Una regla
+  `en-duda` nunca se convierte en invariante; se resuelve en su seccion obligatoria.
+- **Gate**: nace `draft`/`PENDIENTE`; la aprobacion explicita actualiza el
+  frontmatter y genera el receipt sha256. Ambos deben validar antes de avanzar.
 - **Numeración**: Requirements `### Requirement N`, invariantes `**I.N**`, criterios `1., 2., 3.`.
 - **Mínimo 1 criterio EARS por Requirement del delta.**
 
@@ -182,6 +196,15 @@ Ver `.codex/skills/stark-requirements/SKILL.md` §3-4 para los detalles, ejemplo
 
 - **No hay sección de stack en este documento.** El stack está fijado por el sistema existente. Si el feature requiere una librería nueva, va al ADR del design.md, no aquí.
 - Si el feature requiere una decisión de stack genuinamente nueva (ej. agregar Redis donde no había), eso es un riesgo del feature y debe documentarse en Surface of Contact con riesgo alto + nota.
+
+### 4.5 Procedencia de invariantes
+
+- Cada invariante hereda `confirmada` o `inferida` desde
+  `docs/REGLAS_DE_NEGOCIO.md`; si no existe la regla, nace `inferida`.
+- Una regla `en-duda` va a `## Decisiones sobre hallazgos en-duda` y debe quedar
+  resuelta antes de aprobar. Nunca entra silenciosamente al Regression Shield.
+- Solo una respuesta de una persona identificada promueve una regla a `confirmada`;
+  aprobar un artefacto o una tarea no cambia su procedencia.
 
 ## 5. Ejemplos comparados
 
@@ -259,6 +282,9 @@ Antes de declarar el `requirements.md` de mantenimiento terminado, ejecutar ment
 - [ ] Existe sección `## Surface of Contact` con tabla rellena (mínimo 1 fila).
 - [ ] Existe sección `## Invariantes Preservadas` con mínimo 1 invariante numerada `I.N`.
 - [ ] Cada invariante tiene comentario `<!-- source: archivo:líneas -->`.
+- [ ] Cada invariante declara `confirmada` o `inferida`; ninguna `en-duda` aparece
+  como invariante.
+- [ ] `## Decisiones sobre hallazgos en-duda` existe y no deja decisiones abiertas.
 - [ ] Existe sección `## Tests Existentes a Preservar` con tabla rellena.
 - [ ] Existe sección `## Requirements (del delta)` con al menos un `### Requirement N`.
 - [ ] Existe seccion `## Security Scope` y no esta vacia.
@@ -310,10 +336,13 @@ Si en el repo existen los artefactos:
 - `docs/BIG_PICTURE.md` (generado por skill `onboarding`)
 - `docs/REGLAS_DE_NEGOCIO.md` (generado por skill `reglas-negocio`)
 
-Codex DEBE leerlos como sustrato antes de inferir Surface of Contact e Invariantes. Estos archivos no se duplican en el requirements.md — se **referencian** cuando aplique:
+Codex DEBE leerlos como sustrato antes de inferir Surface of Contact e Invariantes.
+De `REGLAS_DE_NEGOCIO.md` hereda la procedencia `confirmada` / `inferida` /
+`en-duda`. Estos archivos no se duplican en requirements: se **referencian** cuando
+aplique:
 
 ```markdown
-1. **I.4** — Las reglas de validación de RFC documentadas en `docs/REGLAS_DE_NEGOCIO.md` §3.2 se preservan sin cambios.
+1. **I.4** (`confirmada`) — Las reglas de validación de RFC documentadas en `docs/REGLAS_DE_NEGOCIO.md` §3.2 se preservan sin cambios.
    <!-- source: src/validators/RfcValidator.java; ver REGLAS_DE_NEGOCIO.md §3.2 -->
 ```
 

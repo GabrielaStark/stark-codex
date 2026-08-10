@@ -16,8 +16,11 @@ canónicas, el formato y el checklist de una fase. El skill lo carga según el c
 
 **Template**: punto de partida en `templates/`.
 
-**Gate**: aprobación humana obligatoria entre fases, persistida en el frontmatter
-del artefacto aprobado.
+**Gate**: aprobación humana obligatoria entre fases, persistida en frontmatter y un
+receipt sha256 del artefacto aprobado.
+
+**Constitution**: decisiones inmutables del proyecto en `CONSTITUTION.md`; se crea
+opcionalmente desde `templates/CONSTITUTION.md` y solo el humano la edita.
 
 **Checklist de seguridad**: reglas transversales en `docs/documentacion/SEGURIDAD.md`.
 
@@ -155,8 +158,15 @@ approved_by: human
 approved_at: 2026-07-10T12:00:00-06:00
 ```
 
-Las fases posteriores exigen ese estado. Los artefactos antiguos sin frontmatter se
-tratan como `draft` hasta que el humano los apruebe.
+Luego ejecuta:
+
+```bash
+python3 .codex/scripts/sello.py sellar-doc <ruta> --por "<nombre>"
+python3 .codex/scripts/sello.py verificar-doc <ruta>
+```
+
+Las fases posteriores exigen el estado y el receipt valido. Si el artefacto cambia,
+se re-aprueba y re-sella con `--re-sellar`.
 
 Frases válidas:
 
@@ -200,7 +210,9 @@ romper comportamiento actual.
 
 ## Troubleshooting rápido
 
-- Si el framework parece incompleto, ejecuta `bash scripts/check-framework.sh` en la
+La guia completa esta en [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+- Si el framework parece incompleto, ejecuta `python3 scripts/verificar.py` en la
   terminal.
 - Si el script pasa pero Codex no ve los skills, abre `/skills`. Las rutas de skills
   cambiaron entre versiones; revisa

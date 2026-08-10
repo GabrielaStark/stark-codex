@@ -39,6 +39,11 @@ El prototipo no debe:
 - ocultar que es una maqueta no funcional;
 - agregar permisos, actores o flujos que no existan en requirements.
 
+Solo `public/` puede exponerse por URL. `context/`, validation logs y archivos de
+deploy quedan fuera del document root. Si hay servidor, Basic Auth usa
+`AUTH_USER`/`AUTH_PASS`; sin ambas variables no arranca y nunca hay credenciales por
+defecto o versionadas.
+
 Si la revisión visual descubre un permiso, dato sensible o flujo nuevo, volver a requirements.
 
 ## Design
@@ -81,5 +86,10 @@ Antes de marcar una tarea como completa, Codex verifica:
 - error esperado;
 - que no se imprimen secretos o datos sensibles;
 - regresiones relevantes en mantenimiento.
+- queries y comandos parametrizados, sin concatenar input;
+- autorizacion en servidor para cada endpoint/accion nueva;
+- ausencia de `catch` vacios;
+- contraseñas con bcrypt/argon2, nunca reversibles ni en claro;
+- auditoria de dependencias del stack y reporte de vulnerabilidades altas/criticas.
 
 Si no puede verificar algo, no lo inventa: lo reporta.

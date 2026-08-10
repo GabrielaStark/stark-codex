@@ -46,9 +46,10 @@ No arranques sin requirements aprobado.
 
 1. Si el humano menciona un feature o un path bajo `docs/features/<slug>/`, opera en
    modo mantenimiento; si no, en modo construccion.
-2. Verifica que exista el requirements correspondiente y tenga `status: approved`.
-3. Si falta el estado o sigue en `draft`, solicita aprobacion explicita y detente;
-   si el humano aprueba, persiste primero el gate segun `AGENTS.md`.
+2. Verifica que exista, tenga `status: approved` y pase `python3
+   .codex/scripts/sello.py verificar-doc <requirements_path>`.
+3. Si cualquiera falla, solicita aprobacion/reaprobacion explicita y detente; si el
+   humano aprueba, persiste y sella primero segun `AGENTS.md`.
 4. Verifica que hay UI relevante. Si es backend puro, CLI o libreria sin interfaz,
    recomienda saltar el prototipo.
 
@@ -66,8 +67,9 @@ Sigue el workflow completo de `references/reglas.md`. En resumen:
    Cloudflare Pages, GitHub Pages, manual).
 4. **Inventario de pantallas**: lista pantallas, que Requirement valida cada una,
    navegacion/clicks y que NO sera funcional. Espera aprobacion.
-5. **Generacion** en `prototype_root`: `index.html`, `pantallas/`, `assets/`,
-   `context/`, `DEPLOY.md`, `validation-log-vN.md`. Toda pantalla lleva banner fijo:
+5. **Generacion** en `prototype_root`: `public/index.html`, `public/pantallas/`,
+   `public/assets/`, `context/`, `DEPLOY.md`, `validation-log-vN.md`. Solo `public/`
+   puede exponerse por URL. Toda pantalla lleva banner fijo:
    `MOCKUP NO FUNCIONAL - solo para validacion de requisitos. Ningun boton guarda datos reales.`
 6. **Iteracion**: respeta el `Status` del validation-log anterior.
 7. **Valvula de retorno**: si aparece entidad, rol, flujo, integracion o NFR duro

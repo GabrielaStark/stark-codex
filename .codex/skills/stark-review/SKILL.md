@@ -28,6 +28,12 @@ Prioriza hallazgos de:
 - Riesgos de seguridad.
 - Manejo incorrecto de errores.
 - Divergencias contra requirements/design/tasks aprobados.
+- Violaciones de `CONSTITUTION.md`, si existe: patrones, vetos, seguridad y
+  umbrales; son severidad alta.
+
+En seguridad busca concretamente entradas sin validacion en servidor,
+queries/comandos concatenados, autorizacion solo en UI, secretos versionados, datos
+sensibles en logs/errores y `catch` vacios.
 
 Entrega hallazgos accionables ordenados por severidad, con ubicacion `archivo:linea`
 y correccion sugerida.

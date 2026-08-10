@@ -45,7 +45,6 @@ graph TB
     A[Componente A] --> B[Componente B]
     ...
 ```
-````
 
 ### Componentes
 
@@ -119,7 +118,7 @@ con el componente que lo implementa y el test que lo valida.]
 | Req 1       | 1.1            | ...       | ...  |
 | Req 1       | 1.2            | ...       | ...  |
 
-```
+````
 
 ## 3. Las dos reglas absolutas
 
@@ -306,4 +305,3 @@ Si después de la auto-validación queda CUALQUIER ítem sin marcar:
 3. Itera hasta que el checklist completo esté satisfecho.
 
 Mejor entregar un design.md más corto con secciones marcadas como `TBD: pendiente de decisión sobre X` que un design.md que parece completo pero tiene huecos disfrazados.
-```

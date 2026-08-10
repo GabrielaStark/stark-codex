@@ -20,16 +20,13 @@ agentes:
    descubrimiento real. Se invocan explicitamente con `$stark-requirements` o de
    forma implicita cuando la tarea coincide con el `description`. Las reglas
    canonicas viven en el `references/` de su skill.
-3. **`.codex/config.toml`** — config nativa de proyecto para seguridad operativa
-   (politica de aprobacion de herramientas y sandbox). Los gates entre specs son
-   semanticos: los gobiernan este archivo y el estado persistido de cada artefacto.
+3. **`.codex/config.toml`** — config nativa de proyecto para seguridad operativa.
 4. **`agents/openai.yaml`** — metadata nativa de interfaz para que cada skill tenga
    nombre, descripcion corta y prompt inicial claros en las superficies de Codex.
 
 stark-codex no requiere comandos personalizados ni simula subagentes. En versiones
 previas eran convenciones que dependian de que el modelo leyera archivos; ahora cada
-fase es un skill nativo. Si escribes `/stark-requirements` y tu version de Codex no
-lo resuelve como skill, usa `$stark-requirements` o describe la tarea ("levanta los
+fase es un skill nativo. Usa `$stark-requirements` o describe la tarea ("levanta los
 requirements del feature X") y Codex elegira el skill por su `description`.
 
 ## Principios no negociables
@@ -45,8 +42,9 @@ requirements del feature X") y Codex elegira el skill por su `description`.
   abstraer.
 - Si hay UI relevante, el prototipo visual puede validar flujo antes de design, pero
   no es codigo final.
-- Cuando empieza el codigo, se ejecuta una unidad de trabajo aprobada por sesion, con
-  verificacion y reporte.
+- Si existe `CONSTITUTION.md`, sus decisiones son restricciones duras.
+- Cuando empieza el codigo, se ejecuta una unidad de trabajo aprobada por sesion,
+  con software funcionando, verificacion y revision humana.
 - En construccion, `tasks.md` se organiza por rebanadas verticales verificables por
   defecto. Solo usa capas si `design.md` declara `delivery_strategy: layered` y el
   humano aprobo esa decision.
@@ -101,17 +99,17 @@ Antes del primer feature de un sistema en produccion:
 
 - Usar `rg` y `rg --files` para explorar.
 - Usar `apply_patch` para editar archivos.
-- No tocar git salvo orden explicita.
+- No tocar git salvo orden explicita. Aprobar contenido no autoriza commits, tags,
+  hooks ni pushes.
 - No inventar aprobaciones humanas.
 - Escribir artefactos al disco, no solo en chat.
 - Si una fase exige confirmacion, pedirla antes de continuar.
-- Al recibir una aprobacion explicita, actualizar el frontmatter del artefacto
-  aprobado (`status`, `approved_by`, `approved_at`) antes de iniciar otra fase. No
-  cambiar esos campos por inferencia ni por la mera existencia del archivo.
+- Al recibir una aprobacion explicita, actualizar el frontmatter y sellar el
+  artefacto con `.codex/scripts/sello.py`; ambos pasos forman un solo gate.
 - Si una tarea falla por falta de informacion, detenerse y preguntar.
-- La unidad de trabajo por defecto es una tarea. Solo se permite un lote pequeno si
-  el humano lo aprueba y las tareas son contiguas, simples, de bajo riesgo y
-  verificables juntas.
+- La unidad por defecto es una tarea. Un lote pequeno requiere aprobacion explicita
+  y tareas contiguas, simples, de bajo riesgo y verificables juntas. Regression
+  Shield, No-Regression Validation y las validaciones intermedias van solas.
 - Antes de proponer una abstraccion, dependencia o capa nueva, justificar por que no
   basta eliminar/reducir/usar estandar/usar plataforma.
 - En cambios con datos, permisos, autenticacion, autorizacion o entradas externas,
@@ -146,12 +144,31 @@ approved_at: null       # ISO 8601
 ---
 ```
 
-Codex crea el artefacto como `draft`. Tras una frase explicita de aprobacion, cambia
-solo ese artefacto a `approved`, registra como `approved_by` el nombre indicado por
-el humano (o `human` si no lo indica) y usa la fecha/hora actual en `approved_at`.
-Una fase posterior verifica `status: approved`. Para artefactos antiguos sin
-frontmatter, debe pedir aprobacion explicita y persistirla antes de continuar.
+Codex crea el artefacto como `draft`. Tras una aprobacion explicita, cambia solo ese
+artefacto a `approved`, registra `approved_by` y `approved_at`, y ejecuta:
+
+```bash
+python3 .codex/scripts/sello.py sellar-doc <ruta> --por "<nombre>"
+```
+
+Si se corrigio un artefacto antes sellado, usa `--re-sellar`. Una fase posterior
+debe comprobar **ambos** controles: frontmatter aprobado y receipt sha256 valido;
+si cualquiera falta o no coincide, se bloquea. Documento y receipt se versionan
+juntos cuando el humano autoriza operar git.
 
 Si se uso prototipo, su gate se persiste en el `validation-log-vN.md` mas reciente:
 `Status: APROBADO`, `Aprobado por` y `Aprobado en`. Codex solo actualiza esos
 campos tras una aprobacion explicita del humano.
+
+## Evidencia de build
+
+Tras aprobar software funcionando, el lote puede sellarse con `sellar-lote`; esto
+crea un tag anotado `stark-lote-<id>`. Instalar el hook, crear commits/tags y hacer
+push requieren autorizacion git explicita. Los checkboxes de `tasks.md` se
+canonicalizan y no invalidan el receipt; cualquier otro cambio si.
+
+## Herramienta y producto
+
+En proyectos consumidores, el framework es herramienta local; las specs, receipts,
+`CONSTITUTION.md` y evidencia de entrega son producto y se versionan. Nunca copies
+secretos, credenciales ni datos sensibles a specs, logs, fixtures o receipts.

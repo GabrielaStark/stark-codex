@@ -5,6 +5,7 @@ Esta carpeta contiene las piezas nativas de Codex que implementan stark-codex.
 ```text
 .codex/
 ├── config.toml          # aprobacion de herramientas y sandbox
+├── scripts/sello.py     # receipts, tags y candado pre-push
 └── skills/              # un skill por fase + auxiliares
     ├── stark-init/
     ├── stark-requirements/
@@ -65,4 +66,11 @@ de fase indica cual reference leer segun el caso (`construccion.md`, `mantenimie
 
 `config.toml` es config nativa de Codex a nivel proyecto. Limita herramientas con
 politica de aprobacion y sandbox, sin fijar el modelo del desarrollador. Los gates
-semanticos viven en `AGENTS.md` y en el frontmatter persistido de las specs.
+semanticos viven en `AGENTS.md`; cada spec aprobada conserva frontmatter y receipt
+sha256 verificable.
+
+## scripts/sello.py
+
+Implementa RDD: sella y verifica documentos aprobados, crea tags anotados para
+lotes validados e instala el candado pre-push. Las operaciones git solo se ejecutan
+con autorización explícita del humano.

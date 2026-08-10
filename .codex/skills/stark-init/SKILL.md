@@ -65,6 +65,11 @@ etc., o describiendo la tarea para que Codex elija el skill por su `description`
 
 ## 4. Cierra
 
+Si no existe `CONSTITUTION.md`, ofrece copiar `templates/CONSTITUTION.md`; no la
+rellenes ni insistas si el humano la rechaza. Si ya existe un repo git, ofrece
+instalar el candado RDD con `python3 .codex/scripts/sello.py instalar-hook`. Ejecuta
+esa operacion solo con autorizacion git explicita.
+
 Reporta que se creo/verifico en disco y enuncia el siguiente skill exacto a
 invocar. No avances mas alla del setup: las specs son trabajo de las fases
 siguientes, cada una con su gate humano.

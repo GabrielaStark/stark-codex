@@ -72,7 +72,7 @@ versión objetivo con la que fue construido. Como Codex ha cambiado rutas de
 creación entre versiones, se verifican dos cosas distintas:
 
 ```bash
-bash scripts/check-framework.sh  # estructura del template
+python3 scripts/verificar.py  # estructura y consistencia del framework
 ```
 
 ```text
@@ -122,7 +122,8 @@ approved_at: 2026-07-10T12:00:00-06:00
 ```
 
 El archivo nace como `draft`. Codex solo cambia a `approved` después de una frase
-explícita del humano. La siguiente fase verifica ese estado antes de actuar.
+explícita del humano y entonces genera un receipt sha256. La siguiente fase verifica
+frontmatter y receipt antes de actuar.
 
 El prototipo persiste su aprobación en `validation-log-vN.md`. `tasks.md` conserva
 además el avance mediante checkboxes. Así una sesión nueva puede resolver el estado
@@ -148,7 +149,7 @@ Pregunta huecos y escribe requirements.md como draft
 Ejecuta checklist y espera aprobación humana
              |
              v
-Actualiza status: approved; design queda habilitado
+Actualiza status + sella; verifica ambos; design queda habilitado
 ```
 
 Una fase no llama automáticamente a la siguiente. El gate mantiene al humano en el

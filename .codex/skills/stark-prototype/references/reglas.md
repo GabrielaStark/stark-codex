@@ -26,9 +26,10 @@ prototype:    docs/features/<feature>/prototype/
 
 ```text
 <prototype_root>/
-  index.html
-  pantallas/
-  assets/
+  public/                  # unico document root publicado
+    index.html
+    pantallas/
+    assets/
   context/
     branding.md
     logos/
@@ -38,6 +39,10 @@ prototype:    docs/features/<feature>/prototype/
   server.js       (solo si la plataforma lo requiere)
   package.json    (solo si la plataforma lo requiere)
 ```
+
+Solo `public/` puede servirse por URL. `context/`, validation logs, `DEPLOY.md`,
+`server.js` y `package.json` quedan fuera del document root. En hosting estatico se
+publica exclusivamente `public/`.
 
 ## Banner obligatorio
 
@@ -82,8 +87,15 @@ No permitido:
 
 - Calculos reales.
 - Guardar informacion.
-- Autenticacion real.
+- Autenticacion de aplicacion real. Basic Auth de acceso al mockup si esta permitida.
 - Consumir servicios externos.
+
+## Servidor y acceso
+
+Si la plataforma requiere servidor, este sirve solo `public/`, no expone APIs ni
+logica y toma Basic Auth de `AUTH_USER` / `AUTH_PASS`. Sin ambas variables no
+arranca; `PROTO_LOCAL=1` solo permite omitir auth en ejecucion local. Nunca uses
+credenciales por defecto ni las escribas en `DEPLOY.md`.
 
 ## validation-log-vN.md
 
@@ -150,7 +162,7 @@ Plataformas comunes:
 ## Checklist
 
 - [ ] El prototipo esta en la ruta correcta segun el modo.
-- [ ] Existe `index.html`.
+- [ ] Existe `public/index.html` y solo `public/` se sirve o publica.
 - [ ] Existe `context/`.
 - [ ] Existe `DEPLOY.md`.
 - [ ] Existe `validation-log-vN.md`.
@@ -160,4 +172,5 @@ Plataformas comunes:
 - [ ] No hay llamadas a APIs reales.
 - [ ] No hay persistencia real.
 - [ ] No se introdujo framework con build.
+- [ ] Si hay servidor, usa Basic Auth por env vars sin valores hardcodeados.
 - [ ] Cambios estructurales fueron enviados a la valvula correcta.

@@ -25,10 +25,10 @@ Antes de actuar:
 
 ## Precondicion obligatoria
 
-El design y requirements correspondientes deben existir y tener `status: approved`
-en su frontmatter. Si falta el estado o sigue en `draft`, solicita aprobacion
-explicita y detente. Si el humano aprueba, persiste primero el gate segun
-`AGENTS.md`.
+El design y requirements correspondientes deben existir, tener `status: approved`
+y pasar `python3 .codex/scripts/sello.py verificar-doc <ruta>` por separado. Si
+cualquiera falla, solicita aprobacion/reaprobacion explicita y detente; si el humano
+aprueba, persiste y sella primero segun `AGENTS.md`.
 
 ## Detecta el caso
 
@@ -109,3 +109,8 @@ El orden NO es por capa (el sistema ya tiene Setup/Data Model). El orden ES:
 - ❌ En mantenimiento: ordenar por capa, omitir Regression Shield o No-Regression
   Validation, o agrupar integraciones.
 - ❌ Inflar el tasks con tareas redundantes "por completitud".
+
+## Gate de cierre
+
+Tras una aprobacion explicita, actualiza el frontmatter y ejecuta `sellar-doc` segun
+`AGENTS.md`. Sin ambos controles validos, tasks no habilita `stark-build`.

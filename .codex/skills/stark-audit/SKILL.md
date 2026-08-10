@@ -28,6 +28,7 @@ Evalua:
 - Gates omitidos.
 - Tareas ejecutadas sin trazabilidad.
 - Riesgos de seguridad y datos.
+- Violaciones de `CONSTITUTION.md`, si existe; son severidad alta por defecto.
 
 Entrega un informe priorizado. Para cada hallazgo indica severidad, ubicacion y
 recorte/correccion sugerida.

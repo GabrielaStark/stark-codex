@@ -25,9 +25,10 @@ Antes de actuar:
 
 ## Precondicion obligatoria
 
-El requirements correspondiente debe existir y tener `status: approved` en su
-frontmatter. Si falta el estado o sigue en `draft`, solicita aprobacion explicita y
-detente. Si el humano lo aprueba, persiste primero el gate segun `AGENTS.md`.
+El requirements correspondiente debe existir, tener `status: approved` y pasar
+`python3 .codex/scripts/sello.py verificar-doc <ruta>`. Si cualquiera falla,
+solicita aprobacion/reaprobacion explicita y detente. Si el humano lo aprueba,
+persiste y sella primero segun `AGENTS.md`.
 
 ## Detecta el caso
 
@@ -120,3 +121,8 @@ Inputs: `docs/features/<slug>/requirements.md` (aprobado), codigo de produccion,
 - ❌ Omitir la tabla de trazabilidad (o, en mantenimiento, la de invariantes→tests).
 - ❌ Diagramas Mermaid decorativos sin informacion.
 - ❌ En mantenimiento: redisenar arquitectura existente o invadir fuera de scope.
+
+## Gate de cierre
+
+Tras una aprobacion explicita, actualiza el frontmatter y ejecuta `sellar-doc` segun
+`AGENTS.md`. Sin ambos controles validos, el design no habilita `stark-tasks`.

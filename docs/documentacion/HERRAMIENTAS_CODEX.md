@@ -149,7 +149,7 @@ La documentación actual de Codex usa estas rutas para crear skills:
 Esta versión de stark-codex conserva sus skills en `.codex/skills/`, ruta que la
 versión objetivo de Codex descubre. Como las rutas han evolucionado entre versiones,
 la prueba correcta no es asumir: abre `/skills` y confirma que aparecen
-los skills `stark-*`. `bash scripts/check-framework.sh` valida los archivos del
+los skills `stark-*`. `python3 scripts/verificar.py` valida los archivos del
 template, pero `/skills` valida el descubrimiento real de tu instalación.
 
 Para un skill personal nuevo, sigue la ruta oficial de tu versión y usa

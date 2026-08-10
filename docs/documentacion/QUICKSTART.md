@@ -25,7 +25,7 @@ Tú decides y apruebas -> Codex ejecuta una fase -> un archivo guarda el resulta
 Los bloques `bash` se ejecutan en una terminal:
 
 ```bash
-bash scripts/check-framework.sh
+python3 scripts/verificar.py
 ```
 
 Los bloques `text` se escriben en el chat o composer de Codex:
@@ -42,13 +42,13 @@ También puedes pedir lo mismo con lenguaje natural.
 Desde la raíz del repositorio, ejecuta:
 
 ```bash
-bash scripts/check-framework.sh
+python3 scripts/verificar.py
 ```
 
 Resultado esperado:
 
 ```text
-stark-codex OK: 10 skills, native metadata, gates and templates validated.
+✅ stark-codex verificado: estructura, metadata, docs y scripts en orden.
 ```
 
 Luego abre Codex:
@@ -62,7 +62,7 @@ Ya dentro de Codex, abre `/skills`. Debes ver los skills `stark-*`, `onboarding`
 Codex realmente los descubrió.
 
 Si no aparecen, detente y consulta [Herramientas de Codex](HERRAMIENTAS_CODEX.md#3-skills)
-y [Troubleshooting](REFERENCIA.md#troubleshooting-rápido).
+y [Troubleshooting](TROUBLESHOOTING.md).
 
 ## El flujo completo
 
@@ -94,8 +94,8 @@ Cada fase es un **skill** nativo de Codex. Tienes dos formas equivalentes:
 - **Implícita**: describe la tarea ("levanta los requirements de este proyecto") y
   Codex elige el skill por su `description`.
 
-No hay comandos `/stark-*` ni perfiles que invocar a mano: cada skill detecta solo el
-caso de uso (nuevo / reingeniería / mantenimiento) y carga sus reglas.
+No hay comandos personalizados ni perfiles que invocar a mano: cada skill detecta
+el caso de uso (nuevo / reingeniería / mantenimiento) y carga sus reglas.
 
 Cuando uses la forma explícita, escribe `$stark-*` dentro de Codex. Cuando uses
 lenguaje natural, menciona el resultado: “levanta requirements”, “produce el design”
@@ -131,7 +131,8 @@ Si no sabes cuál usar:
 
 Resultado esperado: Codex confirma el caso, prepara únicamente las carpetas o el
 intent necesarios y te indica el siguiente skill. `stark-init` no genera specs ni
-código.
+código. También puede ofrecer `CONSTITUTION.md` e instalar el hook RDD; solo acepta
+el hook si quieres autorizar esa operación git.
 
 ### Sistema nuevo
 
@@ -192,9 +193,9 @@ Frase recomendada:
 Apruebo requirements. Continua con $stark-design.
 ```
 
-Codex registra la aprobación en el frontmatter, el bloque YAML que aparece al inicio
-del archivo. Antes de continuar, comprueba que muestre `status: approved`; esto
-permite retomar el pipeline en otra sesión.
+Codex registra la aprobación en el frontmatter y genera un receipt sha256. Antes de
+continuar comprueba `status: approved` y ejecuta `sello.py verificar-doc`; un
+borrador o un archivo modificado después de aprobarse no pasa el gate.
 
 ## 3. Prototipo opcional
 
